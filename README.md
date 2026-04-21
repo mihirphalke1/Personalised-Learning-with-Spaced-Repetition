@@ -37,6 +37,24 @@ python scripts/run_training.py --total_timesteps 200000 --n_concepts 30 --use-ar
 python scripts/run_evaluation.py --n_learners 50 --n_concepts 30 --prism_checkpoint checkpoints/prism_ppo_none_best.pt
 ```
 
+## Serving the API
+
+```
+pip install -e '.[api]'
+python scripts/run_api.py --host 0.0.0.0 --port 8000
+```
+
+Open `http://localhost:8000/docs` for the interactive OpenAPI browser.
+
+## Running the frontend
+
+```
+cd frontend
+cp .env.example .env
+npm install
+npm run dev   # http://localhost:5173
+```
+
 ## Repository layout
 
 ```
