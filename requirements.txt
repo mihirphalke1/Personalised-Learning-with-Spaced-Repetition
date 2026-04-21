@@ -3,4 +3,6 @@ pandas>=2.1
 pyarrow>=14.0
 matplotlib>=3.7
 pytest>=8.0
+scipy>=1.10
+networkx>=3.0
 

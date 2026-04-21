@@ -1,6 +1,10 @@
 data/raw/
 data/processed/
 data/eda/
+data/graph/
+data/results/
+checkpoints/
+logs/
 __pycache__/
 .pytest_cache/
 .venv/

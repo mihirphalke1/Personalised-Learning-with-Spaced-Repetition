@@ -36,6 +36,8 @@ def run_phase1(
     out_dir: str = "data",
     synthetic_if_missing: bool = True,
     assistments_only: bool = False,
+    calibrate_memory: bool = False,
+    build_graph: bool = False,
 ) -> dict[str, Any]:
     """
     Runs PRISM Phase 1:
@@ -157,6 +159,32 @@ def run_phase1(
         "warnings": warnings,
         "assistments_only": assistments_only,
     }
+
+    if calibrate_memory:
+        from prism.memory.calibrate import calibrate_memory_params
+
+        params = calibrate_memory_params(
+            duolingo_parquet=paths.duolingo_out_parquet,
+            out_path=os.path.join(processed_dir, "memory_params.json"),
+        )
+        result["memory_params"] = {
+            "S_population_mean": params["S_population_mean"],
+            "S_population_std": params["S_population_std"],
+            "fit_success": params["fit_success"],
+            "n_observations": params["n_observations"],
+        }
+
+    if build_graph:
+        from prism.graph.build import build_knowledge_graph
+
+        graph_res = build_knowledge_graph(data_dir=out_dir)
+        result["graph"] = {
+            "n_nodes": graph_res.n_nodes,
+            "n_prereq_edges": graph_res.n_prereq_edges,
+            "n_cooccurrence_edges": graph_res.n_cooccurrence_edges,
+            "cooc_threshold": graph_res.cooc_threshold,
+        }
+
     return result
 
 
@@ -179,6 +207,16 @@ def main() -> None:
         action="store_true",
         help="Run only the ASSISTments pipeline and skip Duolingo parsing.",
     )
+    parser.add_argument(
+        "--calibrate-memory",
+        action="store_true",
+        help="Fit population memory stability from Duolingo SLAM data and write memory_params.json.",
+    )
+    parser.add_argument(
+        "--build-graph",
+        action="store_true",
+        help="Construct the knowledge graph (concept_stats + NetworkX + PyG + graph_data.json).",
+    )
     args = parser.parse_args()
 
     result = run_phase1(
@@ -187,6 +225,8 @@ def main() -> None:
         out_dir=args.out_dir,
         synthetic_if_missing=not args.no_synthetic_if_missing,
         assistments_only=args.assistments_only,
+        calibrate_memory=args.calibrate_memory,
+        build_graph=args.build_graph,
     )
     print("PRISM Phase 1 complete.")
     print("Assistments shape:", result["assistments_shape"])
@@ -197,6 +237,10 @@ def main() -> None:
     print("Total concepts (unified vocab):", result["concept_count"])
     if result.get("synthetic_mode"):
         print("Warning: synthetic_mode=True (raw inputs missing).")
+    if "memory_params" in result:
+        print("Memory params:", result["memory_params"])
+    if "graph" in result:
+        print("Knowledge graph:", result["graph"])
     if warnings := result.get("warnings"):
         print("Warnings:", warnings)
 
