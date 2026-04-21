@@ -247,8 +247,8 @@ def build_knowledge_graph(
     interactions_path = proc / "assistments_clean.parquet"
     if not vocab_path.exists() or not interactions_path.exists():
         raise FileNotFoundError(
-            "Phase-1 outputs missing. Run `python scripts/run_phase1.py` first so "
-            "that concept_vocab.json and assistments_clean.parquet exist."
+            "Pipeline outputs missing. Run `python scripts/run_pipeline.py` first "
+            "so that concept_vocab.json and assistments_clean.parquet exist."
         )
 
     with open(vocab_path, encoding="utf-8") as f:

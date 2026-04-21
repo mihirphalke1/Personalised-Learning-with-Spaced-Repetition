@@ -9,9 +9,9 @@ def main() -> None:
     src_dir = os.path.join(repo_root, "src")
     sys.path.insert(0, src_dir)
 
-    from prism.phase1 import main as prism_main  # noqa: E402
+    from prism.pipeline import main as pipeline_main  # noqa: E402
 
-    prism_main()
+    pipeline_main()
 
 
 if __name__ == "__main__":

@@ -17,7 +17,7 @@ from prism.eda.plots import make_eda_plots_and_report
 
 
 @dataclass(frozen=True)
-class Phase1Paths:
+class PipelinePaths:
     assistments_out_parquet: str
     duolingo_out_parquet: str
     vocab_out_json: str
@@ -29,7 +29,7 @@ def _ensure_dirs(paths: list[str]) -> None:
         os.makedirs(p, exist_ok=True)
 
 
-def run_phase1(
+def run_pipeline(
     assistments_csv: str | None,
     duolingo_train_path: str | None,
     *,
@@ -40,11 +40,13 @@ def run_phase1(
     build_graph: bool = False,
 ) -> dict[str, Any]:
     """
-    Runs PRISM Phase 1:
+    Runs the PRISM data-preparation pipeline:
     - ASSISTments cleaning + feature engineering
     - Duolingo SLAM parsing + feature engineering
     - unified concept vocabulary
     - EDA plots + EDA report
+    - (optional) memory-parameter calibration
+    - (optional) knowledge-graph construction
     """
 
     data_dir = os.path.join(out_dir, "")
@@ -54,7 +56,7 @@ def run_phase1(
 
     _ensure_dirs([processed_dir, eda_dir, raw_dir])
 
-    paths = Phase1Paths(
+    paths = PipelinePaths(
         assistments_out_parquet=os.path.join(processed_dir, "assistments_clean.parquet"),
         duolingo_out_parquet=os.path.join(processed_dir, "duolingo_clean.parquet"),
         vocab_out_json=os.path.join(processed_dir, "concept_vocab.json"),
@@ -219,7 +221,7 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    result = run_phase1(
+    result = run_pipeline(
         args.assistments_csv,
         args.duolingo_train_path,
         out_dir=args.out_dir,
@@ -228,7 +230,7 @@ def main() -> None:
         calibrate_memory=args.calibrate_memory,
         build_graph=args.build_graph,
     )
-    print("PRISM Phase 1 complete.")
+    print("PRISM pipeline complete.")
     print("Assistments shape:", result["assistments_shape"])
     if result.get("assistments_only"):
         print("Duolingo shape: skipped (assistments_only=True)")
