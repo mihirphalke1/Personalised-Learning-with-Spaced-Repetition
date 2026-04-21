@@ -1,0 +1,12 @@
+data/raw/
+data/processed/
+data/eda/
+__pycache__/
+.pytest_cache/
+.venv/
+/.venv/
+.DS_Store
+
+# Common tooling artifacts
+.cursor/
+
