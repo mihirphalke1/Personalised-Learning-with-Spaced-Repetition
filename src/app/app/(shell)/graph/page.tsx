@@ -8,144 +8,7 @@ import { conceptById, prereqsOf, dependentsOf, cascadeFrom, clusterColor, forceL
 
 const VB_W = 1000, VB_H = 700;
 
-function GraphSvg({ positions, selected, hovered, cascade, prereqs, filter, onSelect, onHover }: {
-  positions: Record<string, [number, number]>;
-  selected: string | null;
-  hovered: string | null;
-  cascade: Set<string>;
-  prereqs: Set<string>;
-  filter: string | null;
-  onSelect: (id: string) => void;
-  onHover: (id: string | null, x?: number, y?: number) => void;
-}) {
-  const svgRef = useRef<SVGSVGElement>(null);
-
-  const isDim = useCallback((id: string) => {
-    if (!filter) return false;
-    const c = CONCEPTS.find(x => x.id === id);
-    return c?.cluster !== filter;
-  }, [filter]);
-
-  const toClient = (x: number, y: number) => {
-    const svg = svgRef.current;
-    if (!svg) return { x: 0, y: 0 };
-    const rect = svg.getBoundingClientRect();
-    const stageRect = svg.parentElement!.getBoundingClientRect();
-    return {
-      x: (x / VB_W) * rect.width + (rect.left - stageRect.left),
-      y: (y / VB_H) * rect.height + (rect.top - stageRect.top),
-    };
-  };
-
-  return (
-    <svg ref={svgRef} viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMid meet">
-      <defs>
-        <radialGradient id="halo" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.15" />
-          <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-
-      {Array.from({ length: 8 }).map((_, r) =>
-        Array.from({ length: 12 }).map((_, c) => (
-          <circle key={`${r}-${c}`} cx={50 + c * 80} cy={60 + r * 80} r="0.6"
-            fill="var(--ink-4)" opacity="0.18" />
-        ))
-      )}
-
-      <g>
-        {EDGES_TUPLE.map(([a, b], i) => {
-          const pa = positions[a], pb = positions[b];
-          if (!pa || !pb) return null;
-          const involves = selected === a || selected === b;
-          const isPrereqEdge = selected === b && prereqs.has(a);
-          const inCascade = selected === a && cascade.has(b);
-          const dim = filter && (isDim(a) || isDim(b));
-          let stroke = 'var(--ink-4)';
-          let opacity = 0.30;
-          let width = 1;
-          if (involves || inCascade || isPrereqEdge) {
-            stroke = 'var(--accent)';
-            opacity = isPrereqEdge ? 0.85 : 0.55;
-            width = 1.5;
-          }
-          if (dim) opacity = 0.08;
-          const mx = (pa[0] + pb[0]) / 2;
-          const my = (pa[1] + pb[1]) / 2;
-          const dx = pb[0] - pa[0], dy = pb[1] - pa[1];
-          const len = Math.sqrt(dx * dx + dy * dy) || 1;
-          const off = Math.min(20, len * 0.06);
-          const cx = mx + (-dy / len) * off;
-          const cy = my + (dx / len) * off;
-          return (
-            <path key={i}
-              d={`M${pa[0]} ${pa[1]} Q${cx} ${cy} ${pb[0]} ${pb[1]}`}
-              stroke={stroke} strokeWidth={width} fill="none" opacity={opacity} />
-          );
-        })}
-      </g>
-
-      {selected && positions[selected] && (
-        <circle cx={positions[selected][0]} cy={positions[selected][1]} r="60"
-          fill="url(#halo)" />
-      )}
-
-      <g>
-        {CONCEPTS.map(c => {
-          const p = positions[c.id]; if (!p) return null;
-          const m = c.mastery;
-          const r = m == null ? 6 : 6 + m * 12;
-          const fill = masteryColor(m);
-          const isSel = selected === c.id;
-          const isHov = hovered === c.id;
-          const inCas = cascade.has(c.id);
-          const isPre = prereqs.has(c.id);
-          const dim = isDim(c.id);
-          const opacity = dim ? 0.20 : (selected && !isSel && !inCas && !isPre ? 0.55 : 1);
-
-          return (
-            <g key={c.id}
-              style={{ cursor: 'pointer', transition: 'opacity 200ms' }}
-              opacity={opacity}
-              onMouseEnter={() => {
-                const { x, y } = toClient(p[0], p[1]);
-                onHover(c.id, x, y);
-              }}
-              onMouseLeave={() => onHover(null)}
-              onClick={() => onSelect(c.id)}
-            >
-              {isSel && (
-                <circle cx={p[0]} cy={p[1]} r={r + 5}
-                  fill="none" stroke="var(--accent)" strokeWidth="1.5" opacity="0.7" />
-              )}
-              {isHov && !isSel && (
-                <circle cx={p[0]} cy={p[1]} r={r + 4}
-                  fill="none" stroke="var(--ink-3)" strokeWidth="1" opacity="0.5" />
-              )}
-              <circle cx={p[0]} cy={p[1]} r={r}
-                fill={fill} stroke="var(--bg)" strokeWidth="1.5"
-                style={{ transition: 'r 300ms, fill 300ms' }} />
-              {m == null && (
-                <circle cx={p[0]} cy={p[1]} r={r}
-                  fill="none" stroke="var(--ink-3)" strokeWidth="1"
-                  strokeDasharray="2 2" opacity="0.6" />
-              )}
-              <text x={p[0]} y={p[1] + r + 14}
-                textAnchor="middle"
-                fontSize={isSel ? 13 : 11}
-                fontFamily="var(--f-display)"
-                fill={isSel ? 'var(--ink)' : 'var(--ink-2)'}
-                fontStyle={m == null ? 'italic' : 'normal'}
-              >
-                {c.name}
-              </text>
-            </g>
-          );
-        })}
-      </g>
-    </svg>
-  );
-}
+import GraphSvg, { GraphNode, GraphEdge } from '@/components/GraphSvg';
 
 function DetailPanel({ id, onSelect, onStudy }: { id: string; onSelect: (id: string) => void; onStudy: (id: string) => void }) {
   const c = conceptById(id);
@@ -231,6 +94,9 @@ export default function GraphPage() {
   const cascade = useMemo(() => selected ? cascadeFrom(selected) : new Set<string>(), [selected]);
   const prereqs = useMemo(() => selected ? new Set(prereqsOf(selected)) : new Set<string>(), [selected]);
 
+  const graphNodes = useMemo<GraphNode[]>(() => CONCEPTS.map(c => ({ id: c.id, name: c.name, mastery: c.mastery, cluster: c.cluster })), []);
+  const graphEdges = useMemo<GraphEdge[]>(() => EDGES_TUPLE.map(([s, t]) => ({ source: s, target: t, isPrereq: true })), []);
+
   return (
     <main className="main full page-fade" style={{ maxWidth: 'none', padding: 0 }}>
       <div className="graph-shell">
@@ -284,6 +150,7 @@ export default function GraphPage() {
             <h1>The shape of <em>what you know</em></h1>
           </div>
           <GraphSvg
+            nodes={graphNodes} edges={graphEdges}
             positions={positions} selected={selected} hovered={hovered}
             cascade={cascade} prereqs={prereqs} filter={filter}
             onSelect={setSelected}

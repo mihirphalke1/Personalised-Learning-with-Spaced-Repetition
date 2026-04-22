@@ -456,15 +456,23 @@ export default function LandingPage() {
             { color: 'oklch(70% 0.10 80)',  cluster: 'Humanities · 40 concepts', title: 'Western Philosophy',       prereqs: ['None'],                         meta: 'Pre-Socratics → Kant' },
             { color: 'oklch(56% 0.14 200)', cluster: 'Math · 28 concepts',       title: 'Linear Algebra',           prereqs: ['Algebra II'],                   meta: 'Vectors → Spectral' },
             { color: 'oklch(38% 0.06 250)', cluster: 'Your subject',             title: 'Bring your own',           prereqs: ['Markdown','CSV','Anki'],         meta: 'Import or build', arrow: '+' },
-          ].map((s, i) => (
-            <div key={s.title} className={`subj${s.featured ? ' featured' : ''}`}
-              style={{ ['--subj-color' as string]: s.color, ['--i' as string]: i }}>
-              <div className="cluster">{s.cluster}</div>
-              <h5>{s.title}</h5>
-              <div className="prereq">{s.prereqs.map(p => <span key={p}>{p}</span>)}</div>
-              <div className="meta"><span>{s.meta}</span><span>{s.arrow || '→'}</span></div>
-            </div>
-          ))}
+            { color: 'oklch(62% 0.13 38)',  cluster: 'Test Prep · 200 words',    title: 'GRE Vocabulary',           prereqs: ['Synonyms','Context'],            meta: 'Adaptive · SM-2', href: '/gre-vocab' },
+          ].map((s, i) => {
+            const content = (
+              <div key={s.title} className={`subj${s.featured ? ' featured' : ''}`}
+                style={{ ['--subj-color' as string]: s.color, ['--i' as string]: i }}>
+                <div className="cluster">{s.cluster}</div>
+                <h5>{s.title}</h5>
+                <div className="prereq">{s.prereqs.map(p => <span key={p}>{p}</span>)}</div>
+                <div className="meta"><span>{s.meta}</span><span>{s.arrow || '→'}</span></div>
+              </div>
+            );
+            return s.href ? (
+              <Link key={s.title} href={s.href} style={{ textDecoration: 'none', display: 'contents' }}>
+                {content}
+              </Link>
+            ) : content;
+          })}
         </div>
       </section>
 

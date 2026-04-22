@@ -26,6 +26,12 @@ const NAV_GROUPS = [
       { key: 'profile',  href: '/app/profile',  label: 'Profile' },
     ],
   },
+  {
+    label: 'Modules',
+    items: [
+      { key: 'gre-vocab', href: '/gre-vocab', label: 'GRE Vocab' },
+    ],
+  },
 ];
 
 export default function Sidebar() {
