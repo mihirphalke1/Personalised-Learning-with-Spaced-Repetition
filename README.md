@@ -1,36 +1,93 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personalized Learning with Spaced Repetition - Frontend
+
+A modern, interactive frontend for personalized learning powered by spaced repetition algorithms. Built with [Next.js](https://nextjs.org) and TypeScript.
+
+## Features
+
+- **Dashboard**: Overview of learning progress and statistics
+- **Concepts Management**: Organize and manage learning concepts
+- **Spaced Repetition Memory System**: Adaptive learning based on forgetting curve
+- **Knowledge Graph Visualization**: Visual representation of concept relationships
+- **Q&A Practice**: Practice questions organized by concepts
+- **AI Agent Interface**: AI-powered learning assistance
+- **File Upload**: Import learning materials and concepts
+- **Responsive Design**: Works seamlessly on desktop and mobile
+
+## Project Structure
+
+```
+src/
+├── app/                      # Next.js app routes
+│   ├── app/                 # Authenticated app routes
+│   │   ├── (shell)/         # Grouped routes with shared layout
+│   │   │   ├── dash/        # Dashboard
+│   │   │   ├── concepts/    # Concepts management
+│   │   │   ├── memory/      # Memory system
+│   │   │   ├── graph/       # Knowledge graph
+│   │   │   ├── agent/       # AI agent
+│   │   │   └── upload/      # File upload
+│   │   └── qna/             # Q&A by concept
+│   ├── layout.tsx           # Root layout
+│   ├── page.tsx             # Landing page
+│   └── globals.css          # Global styles
+├── components/              # Reusable React components
+│   └── Sidebar.tsx          # Navigation sidebar
+├── data/                    # Data models and constants
+│   ├── concepts.ts          # Learning concepts
+│   ├── sources.ts           # Content sources
+│   ├── edges.ts             # Concept relationships
+│   └── extracted.ts         # Extracted learning materials
+└── lib/                     # Utility functions
+    ├── graph.ts             # Graph operations
+    └── memory.ts            # Spaced repetition logic
+```
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+```bash
+npm install
+# or
+yarn install
+```
+
+### Development
+
+Run the development server:
 
 ```bash
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Build
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm run build
+npm start
+```
 
-## Learn More
+## Technology Stack
 
-To learn more about Next.js, take a look at the following resources:
+- **Framework**: Next.js 15+
+- **Language**: TypeScript
+- **Styling**: CSS Modules
+- **State Management**: React hooks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Contributing
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Create a feature branch from `main`
+2. Make your changes with clear, atomic commits
+3. Submit a pull request with a detailed description
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+See LICENSE file for details.
