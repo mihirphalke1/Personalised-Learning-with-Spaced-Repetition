@@ -8,6 +8,7 @@
 .Trashes
 ehthumbs.db
 Thumbs.db
+.Rhistory
 *.pem
 AGENTS.md
 CLAUDE.md
