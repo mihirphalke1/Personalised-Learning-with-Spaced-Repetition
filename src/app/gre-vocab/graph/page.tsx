@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState, useRef } from 'react';
+import { useEffect, useMemo, useState, useRef, useCallback } from 'react';
 import * as d3 from 'd3';
 import GraphSvg, { GraphNode, GraphEdge, GraphSvgRef } from '@/components/GraphSvg';
 import { masteryColor, masteryBucket } from '@/lib/memory';
@@ -56,22 +56,25 @@ export default function GraphPage() {
     setPositions(pos);
   }, [nodes, edges]);
 
+  // In guided mode, show ALL nodes (not just weak) so synonyms are visible
   const graphNodes = useMemo<GraphNode[]>(() => {
-    let filtered = nodes;
-    if (guidedMode) {
-      filtered = nodes.filter(n => masteryBucket(n.mastery) === 'weak');
-    }
-    return filtered.map(n => ({ id: n.id, name: n.word, mastery: n.mastery, cluster: n.cluster, meaning: n.meaning, phonetic: n.phonetic }));
-  }, [nodes, guidedMode]);
+    return nodes.map(n => ({ id: n.id, name: n.word, mastery: n.mastery, cluster: n.cluster, meaning: n.meaning, phonetic: n.phonetic }));
+  }, [nodes]);
 
   const graphEdges = useMemo<GraphEdge[]>(() => {
-    let filtered = edges;
-    if (guidedMode) {
-      const weakIds = new Set(nodes.filter(n => masteryBucket(n.mastery) === 'weak').map(n => n.id));
-      filtered = edges.filter(e => weakIds.has(e.source) && weakIds.has(e.target));
-    }
-    return filtered.map(e => ({ source: e.source, target: e.target, isPrereq: e.relation === 'synonym' }));
-  }, [edges, nodes, guidedMode]);
+    return edges.map(e => ({ source: e.source, target: e.target, isPrereq: e.relation === 'synonym' }));
+  }, [edges]);
+
+  // Compute synonym set for the currently focused node in guided mode
+  const guidedSynonyms = useMemo(() => {
+    if (!guidedMode || !selected) return new Set<string>();
+    const syns = new Set<string>();
+    edges.forEach(e => {
+      if (e.source === selected) syns.add(e.target);
+      if (e.target === selected) syns.add(e.source);
+    });
+    return syns;
+  }, [guidedMode, selected, edges]);
 
   // Use hovered node for cascade/prereqs if no node is explicitly selected, to highlight edges instantly on hover
   const activeFocus = selected || hovered;
@@ -90,13 +93,45 @@ export default function GraphPage() {
     return set;
   }, [activeFocus, edges]);
 
-  const handleSelect = (id: string | null) => {
+  const handleSelect = useCallback((id: string | null) => {
     setSelected(id);
     if (id && graphRef.current && positions[id]) {
       const p = positions[id];
-      graphRef.current.zoomToNode(p[0], p[1], 1.6);
+
+      if (guidedMode) {
+        // Collect all neighbor positions for bounds-aware camera
+        const clusterPoints: [number, number][] = [p];
+        edges.forEach(e => {
+          const neighborId = e.source === id ? e.target : e.target === id ? e.source : null;
+          if (neighborId && positions[neighborId]) {
+            clusterPoints.push(positions[neighborId]);
+          }
+        });
+        graphRef.current.zoomToCluster(clusterPoints, p[0], p[1]);
+      } else {
+        graphRef.current.zoomToNode(p[0], p[1], 1.6);
+      }
     }
-  };
+  }, [positions, guidedMode, edges]);
+
+  // Handle window resize to re-center graph
+  useEffect(() => {
+    let timeoutId: NodeJS.Timeout;
+    const handleResize = () => {
+      clearTimeout(timeoutId);
+      timeoutId = setTimeout(() => {
+        if (selected) {
+          handleSelect(selected);
+        }
+      }, 300); // debounce
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.removeEventListener('resize', handleResize);
+      clearTimeout(timeoutId);
+    };
+  }, [selected, handleSelect]);
 
   const startGuidedMode = () => {
     const sorted = nodes
@@ -236,6 +271,7 @@ export default function GraphPage() {
               positions={positions} selected={selected} hovered={hovered}
               cascade={cascade} prereqs={prereqs} 
               filter={null} masteryFilter={masteryFilter} guidedMode={guidedMode}
+              guidedSynonyms={guidedSynonyms}
               onSelect={handleSelect}
               onHover={(id, x, y) => {
                 if (hoverTimeout.current) clearTimeout(hoverTimeout.current);
