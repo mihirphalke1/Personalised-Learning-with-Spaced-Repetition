@@ -38,7 +38,13 @@ The backend serves the API on port 8000 and manages the SQLite database (`gre_vo
    pip install -r requirements.txt
    ```
 
-4. Run the development server:
+4. **Initialize and Seed the Database:**
+   Since the SQLite database is ignored by Git, you must initialize it locally on a fresh clone. Run this from the root directory:
+   ```bash
+   python3 -m backend.seed_data
+   ```
+
+5. Run the development server:
    ```bash
    python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
    ```
