@@ -13,6 +13,7 @@
     "d3": "^7.9.0",
     "lucide-react": "^1.8.0",
     "next": "16.2.4",
+    "playwright": "^1.59.1",
     "react": "19.2.4",
     "react-chartjs-2": "^5.3.1",
     "react-dom": "19.2.4"
