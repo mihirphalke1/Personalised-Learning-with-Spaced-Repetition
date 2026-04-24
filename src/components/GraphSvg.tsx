@@ -20,6 +20,7 @@ export interface GraphEdge {
 
 export interface GraphSvgRef {
   zoomToNode: (x: number, y: number, scale?: number) => void;
+  zoomToCluster: (points: [number, number][], focusX: number, focusY: number) => void;
 }
 
 const VB_W = 1000, VB_H = 700;
@@ -35,6 +36,7 @@ const GraphSvg = forwardRef<GraphSvgRef, {
   filter: string | null;
   masteryFilter?: string | null;
   guidedMode?: boolean;
+  guidedSynonyms?: Set<string>;
   onSelect: (id: string) => void;
   onHover: (id: string | null, x?: number, y?: number) => void;
 }>(({ 
@@ -48,6 +50,7 @@ const GraphSvg = forwardRef<GraphSvgRef, {
   filter, 
   masteryFilter,
   guidedMode,
+  guidedSynonyms,
   onSelect, 
   onHover 
 }, ref) => {
@@ -59,14 +62,61 @@ const GraphSvg = forwardRef<GraphSvgRef, {
     zoomToNode: (x: number, y: number, scale: number = 1.8) => {
       if (!svgRef.current) return;
       const svg = d3.select(svgRef.current);
-      // We calculate the transform so that (x,y) becomes the center of (VB_W, VB_H)
       const transform = d3.zoomIdentity
         .translate(VB_W / 2, VB_H / 2)
         .scale(scale)
         .translate(-x, -y);
 
       svg.transition()
-        .duration(700)
+        .duration(650)
+        .ease(d3.easeCubicInOut)
+        .call(zoomBehaviorRef.current!.transform as any, transform);
+    },
+
+    zoomToCluster: (points: [number, number][], focusX: number, focusY: number) => {
+      if (!svgRef.current || points.length === 0) return;
+      const svg = d3.select(svgRef.current);
+
+      // Compute bounding box of all points
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const [px, py] of points) {
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+        if (py < minY) minY = py;
+        if (py > maxY) maxY = py;
+      }
+
+      // Add 25% padding to account for long label texts and node radii
+      const padX = Math.max((maxX - minX) * 0.25, 80);
+      const padY = Math.max((maxY - minY) * 0.25, 80);
+      minX -= padX; maxX += padX;
+      minY -= padY; maxY += padY;
+
+      const bboxW = maxX - minX;
+      const bboxH = maxY - minY;
+      const centerX = (minX + maxX) / 2;
+      const centerY = (minY + maxY) / 2;
+
+      // Calculate scale to fit bbox in viewbox
+      const scaleX = VB_W / bboxW;
+      const scaleY = VB_H / bboxH;
+      let scale = Math.min(scaleX, scaleY);
+
+      // Clamp scale: don't zoom in too far (max 2.2) or too far out (min 0.5)
+      scale = Math.max(0.5, Math.min(scale, 2.2));
+
+      // If cluster is very spread out (scale < 0.8), prioritize centering on focus node
+      const finalCenterX = scale < 0.8 ? focusX : centerX;
+      const finalCenterY = scale < 0.8 ? focusY : centerY;
+      const finalScale = scale < 0.8 ? 1.2 : scale;
+
+      const transform = d3.zoomIdentity
+        .translate(VB_W / 2, VB_H / 2)
+        .scale(finalScale)
+        .translate(-finalCenterX, -finalCenterY);
+
+      svg.transition()
+        .duration(650)
         .ease(d3.easeCubicInOut)
         .call(zoomBehaviorRef.current!.transform as any, transform);
     }
@@ -158,15 +208,42 @@ const GraphSvg = forwardRef<GraphSvgRef, {
             const isPrereqEdge = selected === b && edge.isPrereq;
             const inCascade = selected === a && cascade.has(b);
             const dim = (filter || masteryFilter) && (isDim(a) || isDim(b));
+
+            // Guided mode: highlight synonym edges
+            const isSynonymEdge = guidedMode && guidedSynonyms && selected && (
+              (a === selected && guidedSynonyms.has(b)) ||
+              (b === selected && guidedSynonyms.has(a))
+            );
+            const isBetweenSynonyms = guidedMode && guidedSynonyms &&
+              guidedSynonyms.has(a) && guidedSynonyms.has(b);
+
             let stroke = 'var(--ink-4)';
             let opacity = 0.30;
             let width = 1;
-            if (involves || inCascade || isPrereqEdge) {
-              stroke = 'var(--accent)';
-              opacity = isPrereqEdge ? 0.85 : 0.55;
-              width = 1.5;
+
+            if (guidedMode && selected) {
+              // In guided mode with a focused word
+              if (isSynonymEdge) {
+                stroke = 'var(--accent)';
+                opacity = 0.85;
+                width = 2;
+              } else if (isBetweenSynonyms) {
+                stroke = 'var(--accent)';
+                opacity = 0.45;
+                width = 1.5;
+              } else {
+                opacity = 0.04;
+              }
+            } else {
+              // Normal mode
+              if (involves || inCascade || isPrereqEdge) {
+                stroke = 'var(--accent)';
+                opacity = isPrereqEdge ? 0.85 : 0.55;
+                width = 1.5;
+              }
+              if (dim && !involves && !inCascade && !isPrereqEdge) opacity = 0.05;
             }
-            if (dim && !involves && !inCascade && !isPrereqEdge) opacity = 0.05;
+
             const mx = (pa[0] + pb[0]) / 2;
             const my = (pa[1] + pb[1]) / 2;
             const dx = pb[0] - pa[0], dy = pb[1] - pa[1];
@@ -177,7 +254,8 @@ const GraphSvg = forwardRef<GraphSvgRef, {
             return (
               <path key={i}
                 d={`M${pa[0]} ${pa[1]} Q${cx} ${cy} ${pb[0]} ${pb[1]}`}
-                stroke={stroke} strokeWidth={width} fill="none" opacity={opacity} />
+                stroke={stroke} strokeWidth={width} fill="none" opacity={opacity}
+                style={{ transition: 'opacity 400ms, stroke-width 300ms' }} />
             );
           })}
         </g>
@@ -187,23 +265,54 @@ const GraphSvg = forwardRef<GraphSvgRef, {
             fill={guidedMode ? "url(#halo-weak)" : "url(#halo)"} style={{ pointerEvents: 'none' }} />
         )}
 
+        {/* Synonym halos in guided mode */}
+        {guidedMode && guidedSynonyms && Array.from(guidedSynonyms).map(synId => {
+          const sp = positions[synId];
+          if (!sp) return null;
+          return (
+            <circle key={`syn-halo-${synId}`} cx={sp[0]} cy={sp[1]} r="40"
+              fill="url(#halo)" style={{ pointerEvents: 'none', transition: 'opacity 400ms' }} opacity={0.6} />
+          );
+        })}
+
         <g>
           {nodes.map(c => {
             const p = positions[c.id]; if (!p) return null;
             const m = c.mastery;
             const baseR = m == null ? 6 : 6 + m * 12;
-            const r = guidedMode && selected === c.id ? baseR * 1.3 : baseR;
+
+            // Guided mode: tiered sizing
+            const isFocused = guidedMode && selected === c.id;
+            const isGuidedSynonym = guidedMode && guidedSynonyms && guidedSynonyms.has(c.id);
+            const r = isFocused ? baseR * 1.5
+                    : isGuidedSynonym ? baseR * 1.2
+                    : guidedMode && selected === c.id ? baseR * 1.3
+                    : baseR;
+
             const fill = masteryColor(m);
             const isSel = selected === c.id;
             const isHov = hovered === c.id;
             const inCas = cascade.has(c.id);
             const isPre = prereqs.has(c.id);
             const dim = isDim(c.id);
-            const opacity = dim ? 0.15 : (selected && !isSel && !inCas && !isPre ? 0.35 : 1);
+
+            // Guided mode: tiered opacity
+            let opacity: number;
+            if (guidedMode && selected) {
+              if (isFocused) opacity = 1;
+              else if (isGuidedSynonym) opacity = 0.9;
+              else opacity = 0.10;
+            } else {
+              opacity = dim ? 0.15 : (selected && !isSel && !inCas && !isPre ? 0.35 : 1);
+            }
+
+            // Label sizing in guided mode
+            const labelSize = isFocused ? 15 : isGuidedSynonym ? 12.5 : isSel ? 14 : 11;
+            const labelWeight = isFocused ? 700 : isGuidedSynonym ? 500 : isSel ? 600 : 400;
 
             return (
               <g key={c.id}
-                style={{ cursor: 'pointer', transition: 'opacity 200ms' }}
+                style={{ cursor: 'pointer', transition: 'opacity 400ms' }}
                 opacity={opacity}
                 onMouseEnter={() => {
                   const { x, y } = toClient(p[0], p[1]);
@@ -213,10 +322,17 @@ const GraphSvg = forwardRef<GraphSvgRef, {
                 onClick={() => onSelect(c.id)}
               >
                 {isSel && (
-                  <circle cx={p[0]} cy={p[1]} r={r + (guidedMode ? 8 : 5)}
-                    fill="none" stroke={guidedMode ? 'var(--weak)' : 'var(--accent)'} strokeWidth="2" opacity="0.8" />
+                  <circle cx={p[0]} cy={p[1]} r={r + (guidedMode ? 10 : 5)}
+                    fill="none" stroke={guidedMode ? 'var(--weak)' : 'var(--accent)'} strokeWidth="2" opacity="0.8"
+                    style={{ transition: 'r 300ms' }} />
                 )}
-                {isHov && !isSel && (
+                {isGuidedSynonym && (
+                  <circle cx={p[0]} cy={p[1]} r={r + 5}
+                    fill="none" stroke="var(--accent)" strokeWidth="1.5" opacity="0.5"
+                    strokeDasharray="4 3"
+                    style={{ transition: 'r 300ms, opacity 400ms' }} />
+                )}
+                {isHov && !isSel && !isGuidedSynonym && (
                   <circle cx={p[0]} cy={p[1]} r={r + 4}
                     fill="none" stroke="var(--ink-3)" strokeWidth="1" opacity="0.5" />
                 )}
@@ -230,12 +346,12 @@ const GraphSvg = forwardRef<GraphSvgRef, {
                 )}
                 <text x={p[0]} y={p[1] + r + 14}
                   textAnchor="middle"
-                  fontSize={isSel ? 14 : 11}
-                  fontWeight={isSel ? 600 : 400}
+                  fontSize={labelSize}
+                  fontWeight={labelWeight}
                   fontFamily="var(--f-display)"
-                  fill={isSel ? 'var(--ink)' : 'var(--ink-2)'}
+                  fill={isFocused ? 'var(--ink)' : isGuidedSynonym ? 'var(--ink)' : isSel ? 'var(--ink)' : 'var(--ink-2)'}
                   fontStyle={m == null ? 'italic' : 'normal'}
-                  style={{ pointerEvents: 'none' }}
+                  style={{ pointerEvents: 'none', transition: 'font-size 300ms, opacity 400ms' }}
                 >
                   {c.name}
                 </text>
