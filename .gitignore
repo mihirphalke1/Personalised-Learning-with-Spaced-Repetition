@@ -90,6 +90,7 @@ share/python-wheels/
 backend/gre_vocab.db
 backend/gre_vocab.db-wal
 backend/gre_vocab.db-shm
+backend/lib/*.db
 
 # =========================
 # Environment Variables

@@ -1,6 +1,6 @@
 """Seed GRE vocabulary data. Expand WORDS and EDGES lists for more coverage."""
 import json
-from backend.database import get_db
+from database import get_db
 
 WORDS = [
     ("ebullient","Ebullient","/ɪˈbʌl.i.ənt/","adj",'["Cheerful and full of energy","Enthusiastically excited"]',"Her ebullient personality made every gathering lively.","Praise / Admiration",0.5,4),
@@ -133,6 +133,6 @@ def seed():
     print(f"Seeded {len(WORDS)} words and {len(EDGES)} edges")
 
 if __name__ == "__main__":
-    from backend.database import init_db
+    from database import init_db
     init_db()
     seed()
