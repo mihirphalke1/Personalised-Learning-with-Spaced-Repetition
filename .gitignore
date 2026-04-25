@@ -88,9 +88,6 @@ share/python-wheels/
 *.db
 *.sqlite
 *.sqlite3
-backend/gre_vocab.db
-backend/gre_vocab.db-wal
-backend/gre_vocab.db-shm
 backend/lib/*.db
 
 # =========================
