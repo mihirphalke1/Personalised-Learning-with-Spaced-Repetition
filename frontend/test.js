@@ -1,21 +1,18 @@
 const { chromium } = require('playwright');
 
 (async () => {
+  const baseUrl = process.env.FRONTEND_BASE_URL;
+  if (!baseUrl) {
+    throw new Error('FRONTEND_BASE_URL is required (example: https://your-frontend-host)');
+  }
+
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto('http://localhost:3000/gre-vocab/study');
-  
-  // Wait for loading to finish
-  await page.waitForSelector('.gv-card-inner', { timeout: 10000 });
-  
-  const innerDisplay = await page.$eval('.gv-card-inner', el => window.getComputedStyle(el).display);
-  const frontDisplay = await page.$eval('.gv-card-front', el => window.getComputedStyle(el).display);
-  const indicatorOpacity = await page.$eval('.gv-swipe-indicator', el => window.getComputedStyle(el).opacity);
-  const indicatorPosition = await page.$eval('.gv-swipe-indicator', el => window.getComputedStyle(el).position);
-  
-  console.log(`gv-card-inner display: ${innerDisplay}`);
-  console.log(`gv-card-front display: ${frontDisplay}`);
-  console.log(`gv-swipe-indicator opacity: ${indicatorOpacity}, position: ${indicatorPosition}`);
-  
+  await page.goto(`${baseUrl}/app/dash`);
+  await page.waitForSelector('.page-title', { timeout: 10000 });
+
+  const title = await page.$eval('.page-title', el => el.textContent?.trim() || '');
+  console.log(`Loaded dashboard page title: ${title}`);
+
   await browser.close();
 })();
