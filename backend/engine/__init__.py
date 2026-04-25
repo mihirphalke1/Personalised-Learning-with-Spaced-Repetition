@@ -1,1 +1,1 @@
-# GRE Vocab Learning Engine
+# Engine modules removed from prototype; package kept for future generic pipeline logic.
