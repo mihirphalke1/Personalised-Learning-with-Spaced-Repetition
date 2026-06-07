@@ -94,6 +94,14 @@ backend/gre_vocab.db-shm
 backend/lib/*.db
 
 # =========================
+# Research Data (ASSISTments)
+# =========================
+# Raw dataset (61 MB — public ASSISTments 2009-2010, download separately)
+backend/data/raw/
+# Processed interactions CSV (16 MB — reproducible via preprocess_assistments.py)
+backend/data/processed/assistments_interactions.csv
+
+# =========================
 # Environment Variables
 # =========================
 .env
