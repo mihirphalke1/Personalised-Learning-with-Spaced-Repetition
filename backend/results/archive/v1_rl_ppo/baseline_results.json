@@ -1,0 +1,22 @@
+[
+  {
+    "scheduler": "SM-2",
+    "n_students": 4004,
+    "n_test_interactions": 51787,
+    "auc_roc": 0.6138919529507993,
+    "mae": 0.3709444961867509,
+    "forgetting_rate": 0.1637862784096395,
+    "avg_r_at_review": 0.8354492490713352,
+    "cognitive_load_alignment": null
+  },
+  {
+    "scheduler": "HLR",
+    "n_students": 4004,
+    "n_test_interactions": 51787,
+    "auc_roc": 0.6768822002849207,
+    "mae": 0.3281856312203101,
+    "forgetting_rate": 0.21920559213702281,
+    "avg_r_at_review": 0.771502467606739,
+    "cognitive_load_alignment": null
+  }
+]

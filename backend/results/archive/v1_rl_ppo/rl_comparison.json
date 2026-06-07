@@ -1,0 +1,19 @@
+{
+  "harness": [],
+  "simulation": [
+    {
+      "agent": "Greedy (REVIEW only)",
+      "avg_episode_reward": 19.597038068587903,
+      "avg_final_retention": 0.4239158323188265,
+      "avg_correct_rate": 0.5840000000000001,
+      "n_episodes": 100
+    },
+    {
+      "agent": "RL-PPO",
+      "avg_episode_reward": 17.58729785364989,
+      "avg_final_retention": 0.03047111476373767,
+      "avg_correct_rate": 0.5795427181514138,
+      "n_episodes": 100
+    }
+  ]
+}

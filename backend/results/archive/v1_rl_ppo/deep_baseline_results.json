@@ -1,0 +1,32 @@
+[
+  {
+    "scheduler": "DKVMN",
+    "n_students": 4004,
+    "n_test_interactions": 51787,
+    "auc_roc": 0.7561091604177254,
+    "mae": 0.3579515171654458,
+    "forgetting_rate": 0.2230096356228397,
+    "avg_r_at_review": 0.6611494361005285,
+    "cognitive_load_alignment": null
+  },
+  {
+    "scheduler": "DKT/DRL-SRS",
+    "n_students": 4004,
+    "n_test_interactions": 51787,
+    "auc_roc": 0.6811009600775868,
+    "mae": 0.35425845382617993,
+    "forgetting_rate": 0.38920964720875895,
+    "avg_r_at_review": 0.6027838801438062,
+    "cognitive_load_alignment": null
+  },
+  {
+    "scheduler": "KARL",
+    "n_students": 4004,
+    "n_test_interactions": 51787,
+    "auc_roc": 0.5774190585588423,
+    "mae": 0.3646098398614283,
+    "forgetting_rate": 0.1611022071176164,
+    "avg_r_at_review": 0.8377237767633327,
+    "cognitive_load_alignment": null
+  }
+]

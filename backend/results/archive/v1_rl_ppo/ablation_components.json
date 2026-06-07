@@ -1,0 +1,23 @@
+[
+  {
+    "variant": "Memory only (no graph, no RL)",
+    "avg_episode_reward": 19.69900844964392,
+    "avg_final_retention": 0.40880542679531123,
+    "avg_correct_rate": 0.58925,
+    "reward_pct_vs_full": 8.263423703514402
+  },
+  {
+    "variant": "Memory + RL (no graph)",
+    "avg_episode_reward": 18.15642071237899,
+    "avg_final_retention": 0.07779973820769587,
+    "avg_correct_rate": 0.5754894645026224,
+    "reward_pct_vs_full": -0.21445629873401453
+  },
+  {
+    "variant": "Full system (Memory+GAT+RL)",
+    "avg_episode_reward": 18.19544198379573,
+    "avg_final_retention": 0.027219733047174146,
+    "avg_correct_rate": 0.5824268458966734,
+    "reward_pct_vs_full": 0.0
+  }
+]
