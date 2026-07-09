@@ -1,0 +1,37 @@
+Cell,Scheduler,Avg Final Retention,Avg Episode Reward,Avg Correct Rate
+learner λ=0.0 (no transfer),Proposed (GMT-SRS),0.4501,15.4175,0.6053
+learner λ=0.0 (no transfer),"GMT no-transfer (λ=0, spacing)",0.4923,18.5126,0.5965
+learner λ=0.0 (no transfer),"GMT random-attention (λ=0.3, spacing)",0.4793,18.2071,0.5965
+learner λ=0.0 (no transfer),SM-2,0.4507,18.9307,0.592
+learner λ=0.1,Proposed (GMT-SRS),0.734,14.3229,0.6168
+learner λ=0.1,"GMT no-transfer (λ=0, spacing)",0.6992,15.0232,0.614
+learner λ=0.1,"GMT random-attention (λ=0.3, spacing)",0.7217,15.5269,0.6138
+learner λ=0.1,SM-2,0.6757,16.8489,0.606
+"learner λ=0.3 (exact match, v4)",Proposed (GMT-SRS),0.8547,12.2914,0.627
+"learner λ=0.3 (exact match, v4)","GMT no-transfer (λ=0, spacing)",0.8247,11.5183,0.6312
+"learner λ=0.3 (exact match, v4)","GMT random-attention (λ=0.3, spacing)",0.836,11.8506,0.6295
+"learner λ=0.3 (exact match, v4)",SM-2,0.8255,13.3811,0.6218
+learner λ=0.6,Proposed (GMT-SRS),0.8806,10.6803,0.633
+learner λ=0.6,"GMT no-transfer (λ=0, spacing)",0.8711,9.4371,0.64
+learner λ=0.6,"GMT random-attention (λ=0.3, spacing)",0.8763,9.5607,0.6375
+learner λ=0.6,SM-2,0.87,11.0449,0.6315
+perturbed emb σ=0.5 (λ=0.3),Proposed (GMT-SRS),0.8355,12.8462,0.6245
+perturbed emb σ=0.5 (λ=0.3),"GMT no-transfer (λ=0, spacing)",0.8043,12.3326,0.629
+perturbed emb σ=0.5 (λ=0.3),"GMT random-attention (λ=0.3, spacing)",0.8224,12.7025,0.6267
+perturbed emb σ=0.5 (λ=0.3),SM-2,0.7966,14.2175,0.6178
+perturbed emb σ=1.0 (λ=0.3),Proposed (GMT-SRS),0.7949,13.428,0.621
+perturbed emb σ=1.0 (λ=0.3),"GMT no-transfer (λ=0, spacing)",0.7653,13.7256,0.623
+perturbed emb σ=1.0 (λ=0.3),"GMT random-attention (λ=0.3, spacing)",0.7756,14.0746,0.6207
+perturbed emb σ=1.0 (λ=0.3),SM-2,0.7379,15.6018,0.6107
+random emb (λ=0.3),Proposed (GMT-SRS),0.6006,14.7209,0.6115
+random emb (λ=0.3),"GMT no-transfer (λ=0, spacing)",0.6136,16.9736,0.6055
+random emb (λ=0.3),"GMT random-attention (λ=0.3, spacing)",0.6106,17.4318,0.6042
+random emb (λ=0.3),SM-2,0.5643,18.1314,0.5978
+"asymmetric transfer (λ=0.3, GAT)",Proposed (GMT-SRS),0.7935,13.4984,0.6223
+"asymmetric transfer (λ=0.3, GAT)","GMT no-transfer (λ=0, spacing)",0.7632,13.4796,0.6225
+"asymmetric transfer (λ=0.3, GAT)","GMT random-attention (λ=0.3, spacing)",0.7823,13.802,0.623
+"asymmetric transfer (λ=0.3, GAT)",SM-2,0.7519,15.3237,0.613
+"steep accuracy P=σ(−1+3R) (λ=0.3, GAT)",Proposed (GMT-SRS),0.4283,5.9712,0.366
+"steep accuracy P=σ(−1+3R) (λ=0.3, GAT)","GMT no-transfer (λ=0, spacing)",0.3717,5.2345,0.3578
+"steep accuracy P=σ(−1+3R) (λ=0.3, GAT)","GMT random-attention (λ=0.3, spacing)",0.3396,5.621,0.3408
+"steep accuracy P=σ(−1+3R) (λ=0.3, GAT)",SM-2,0.1741,4.5935,0.2807

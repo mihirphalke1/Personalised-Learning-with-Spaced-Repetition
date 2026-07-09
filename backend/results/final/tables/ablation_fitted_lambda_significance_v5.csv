@@ -1,0 +1,3 @@
+contrast,statistic,p_value,median_diff
+GAT vs random (Full vs Random),2850.0,0.13189979231268156,0.005169001406875651
+Transfer vs none (Full vs NoTr),3030.0,0.04125062620189435,0.012796675447469819

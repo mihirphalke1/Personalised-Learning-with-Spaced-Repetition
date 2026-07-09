@@ -1,0 +1,7 @@
+Cell,Variant,Avg Final Retention,Avg Episode Reward,Avg Correct Rate
+T+S+,"Full GMT-SRS (λ=0.3, GAT, spacing)",0.8547,12.2914,0.627
+T+S-,"Transfer only (λ=0.3, GAT, no spacing)",0.7986,12.7335,0.622
+T-S+,"Spacing only (λ=0, spacing)",0.8247,11.5183,0.6312
+T-S-,"Neither (λ=0, no spacing)",0.7988,11.5942,0.6298
+R+S+,"Random attention (λ=0.3, spacing)",0.836,11.8506,0.6295
+R+S-,"Random attention (λ=0.3, no spacing)",0.8188,12.0017,0.6298
