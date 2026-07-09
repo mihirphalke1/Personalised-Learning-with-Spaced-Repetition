@@ -100,6 +100,10 @@ backend/lib/*.db
 backend/data/raw/
 # Processed interactions CSV (16 MB — reproducible via preprocess_assistments.py)
 backend/data/processed/assistments_interactions.csv
+# Duolingo HLR interactions (176 MB — reproducible via preprocess_duolingo.py)
+backend/data/processed/duolingo_interactions.csv
+# Per-interaction prediction dumps (regenerable intermediates; aggregates are kept)
+backend/results/per_interaction_*/
 
 # =========================
 # Environment Variables
