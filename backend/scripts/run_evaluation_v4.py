@@ -132,7 +132,7 @@ def _run_sim(
     load_est:   CognitiveLoadEstimator,
     all_labels: list[str],
     sched_seed: int,
-) -> dict:
+) -> tuple[dict, list[float]]:
     has_select = hasattr(sched, "select") and callable(sched.select)
     rewards, retentions, corrects = [], [], []
 
@@ -193,7 +193,7 @@ def _run_sim(
         "avg_episode_reward":  float(np.mean(rewards)),
         "avg_final_retention": float(np.mean(retentions)),
         "avg_correct_rate":    float(np.mean(corrects)) if corrects else float("nan"),
-    }
+    }, retentions
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -346,7 +346,7 @@ def main() -> None:
     # TABLE 1 — Harness (unchanged from v3)
     # ─────────────────────────────────────────────────────────────────────────
     log.info("Table 1: Harness — copying from v3 (learner-independent) …")
-    harness_v4 = pd.read_csv(results_dir / "harness_results_v3.csv")
+    harness_v4 = pd.read_csv(results_dir / "archive/v3_gmt_symmetric/harness_results_v3.csv")
     harness_path = results_dir / "harness_results_v4.csv"
     harness_v4.to_csv(harness_path, index=False)
     log.info("Saved → %s", harness_path)
@@ -389,13 +389,16 @@ def main() -> None:
     log.info("=" * 60)
 
     sim_rows: list[tuple[str, str, dict]] = []
+    per_ep_rows: list[dict] = []
 
     def _run(label, group, sched, seed):
         log.info("  %s …", label)
-        r = _run_sim(sched, learner, load_est, all_labels, sched_seed=seed)
+        r, ep_retentions = _run_sim(sched, learner, load_est, all_labels, sched_seed=seed)
         log.info("    reward=%.4f  retention=%.4f  correct=%.4f",
                  r["avg_episode_reward"], r["avg_final_retention"], r["avg_correct_rate"])
         sim_rows.append((label, group, r))
+        for ep_idx, ret in enumerate(ep_retentions):
+            per_ep_rows.append({"method": label, "episode": ep_idx, "final_retention": ret})
 
     _run("SM-2",           "Classical",      sm2,         seed=1)
     _run("HLR",            "Classical",      hlr,         seed=2)
@@ -425,7 +428,7 @@ def main() -> None:
     print(sim_df.to_string(index=False))
 
     # Comparison vs v3
-    v3_sim_df = pd.read_csv(results_dir / "simulation_results_v3.csv")
+    v3_sim_df = pd.read_csv(results_dir / "archive/v3_gmt_symmetric/simulation_results_v3.csv")
     gmt_v3 = float(v3_sim_df[v3_sim_df["Method"] == "Proposed (GMT-SRS)"]["Avg Final Retention"].iloc[0])
     gmt_v4 = float(sim_df[sim_df["Method"] == "Proposed (GMT-SRS)"]["Avg Final Retention"].iloc[0])
     sm2_v4 = float(sim_df[sim_df["Method"] == "SM-2"]["Avg Final Retention"].iloc[0])
@@ -461,9 +464,11 @@ def main() -> None:
         log.info("  %s …", label)
         sched = _fresh_gmt(concept_stats, embeddings, label_to_idx,
                            rng_seed=99, **kwargs)
-        r = _run_sim(sched, learner, load_est, all_labels, sched_seed=seed)
+        r, ep_retentions = _run_sim(sched, learner, load_est, all_labels, sched_seed=seed)
         log.info("    reward=%.4f  retention=%.4f  correct=%.4f",
                  r["avg_episode_reward"], r["avg_final_retention"], r["avg_correct_rate"])
+        for ep_idx, ret in enumerate(ep_retentions):
+            per_ep_rows.append({"method": label, "episode": ep_idx, "final_retention": ret})
         if v1_reward is None:
             v1_reward = r["avg_episode_reward"]
         pct = (r["avg_episode_reward"] - v1_reward) / max(abs(v1_reward), 1e-9) * 100
@@ -491,6 +496,14 @@ def main() -> None:
     else:
         log.warning("⚠ Ablation inverted: full (%.4f) ≤ no-transfer (%.4f)",
                     full_ret, no_tr_ret)
+
+    # ─────────────────────────────────────────────────────────────────────────
+    # Per-episode retention export
+    # ─────────────────────────────────────────────────────────────────────────
+    per_ep_df   = pd.DataFrame(per_ep_rows)
+    per_ep_path = results_dir / "per_episode_retention_v4.csv"
+    per_ep_df.to_csv(per_ep_path, index=False)
+    log.info("Saved per-episode retention → %s  (%d rows)", per_ep_path, len(per_ep_df))
 
     # ─────────────────────────────────────────────────────────────────────────
     # Narrative

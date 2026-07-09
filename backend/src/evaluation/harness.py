@@ -34,6 +34,7 @@ from __future__ import annotations
 import logging
 import math
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Protocol, runtime_checkable
 
 import numpy as np
@@ -127,6 +128,7 @@ class EvaluationHarness:
         df:           pd.DataFrame,
         warmup_frac:  float = 0.8,
         min_test_n:   int   = 1,
+        output_path:  Path | None = None,
     ) -> EvalResult:
         """Run the evaluation.
 
@@ -147,9 +149,10 @@ class EvaluationHarness:
         df["ts_utc"] = pd.to_datetime(df["timestamp"], utc=True)
         df = df.sort_values(["student_id", "ts_utc"]).reset_index(drop=True)
 
-        all_R:       list[float] = []
-        all_correct: list[int]   = []
-        n_students_evaluated     = 0
+        all_R:           list[float] = []
+        all_correct:     list[int]   = []
+        all_student_ids: list[int]   = []
+        n_students_evaluated         = 0
 
         for student_id, sdf in df.groupby("student_id", sort=False):
             sdf = sdf.sort_values("ts_utc").reset_index(drop=True)
@@ -181,6 +184,7 @@ class EvaluationHarness:
                 )
                 all_R.append(float(R_pred))
                 all_correct.append(int(row.correct))
+                all_student_ids.append(int(student_id))
 
                 self.scheduler.update(
                     student_id    = int(row.student_id),
@@ -214,6 +218,16 @@ class EvaluationHarness:
             "[%s] evaluated %d students, %d test pairs",
             self.scheduler_name, n_students_evaluated, n_pairs,
         )
+
+        if output_path is not None:
+            output_path = Path(output_path)
+            output_path.parent.mkdir(parents=True, exist_ok=True)
+            pd.DataFrame({
+                "student_id": all_student_ids,
+                "R_pred":     all_R,
+                "correct":    all_correct,
+            }).to_csv(output_path, index=False)
+            logger.info("[%s] saved per-interaction data → %s", self.scheduler_name, output_path)
 
         return EvalResult(
             scheduler_name          = self.scheduler_name,

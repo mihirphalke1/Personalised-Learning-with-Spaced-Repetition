@@ -1,0 +1,13 @@
+method,metric,point_estimate,ci_lower,ci_upper
+SM-2,auc_roc,0.6139,0.6093,0.6188
+SM-2,forgetting_rate,0.1638,0.1603,0.1671
+HLR,auc_roc,0.6769,0.6723,0.6815
+HLR,forgetting_rate,0.2192,0.2155,0.2227
+DKVMN,auc_roc,0.7557,0.7512,0.76
+DKVMN,forgetting_rate,0.2237,0.2202,0.2273
+DKT/DRL-SRS,auc_roc,0.6817,0.6769,0.6862
+DKT/DRL-SRS,forgetting_rate,0.3909,0.3868,0.395
+KARL,auc_roc,0.5774,0.5731,0.5817
+KARL,forgetting_rate,0.1611,0.1579,0.1643
+Proposed (GMT-SRS),auc_roc,0.6507,0.6458,0.6557
+Proposed (GMT-SRS),forgetting_rate,0.1296,0.1267,0.1324

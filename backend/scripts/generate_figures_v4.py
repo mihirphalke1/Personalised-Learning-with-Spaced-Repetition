@@ -120,7 +120,7 @@ def fig_main_results():
                  fontsize=12, fontweight="bold", y=1.01)
     plt.tight_layout()
     out = OUT / "main_results.png"
-    fig.savefig(out, dpi=150, bbox_inches="tight")
+    fig.savefig(out, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
 
@@ -202,7 +202,7 @@ def fig_transfer_mechanism():
                  fontsize=11, fontweight="bold")
     plt.tight_layout()
     out = OUT / "transfer_mechanism.png"
-    fig.savefig(out, dpi=150, bbox_inches="tight")
+    fig.savefig(out, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
 
@@ -253,7 +253,7 @@ def fig_ablation():
                  fontsize=10, fontweight="bold")
     plt.tight_layout()
     out = OUT / "ablation.png"
-    fig.savefig(out, dpi=150, bbox_inches="tight")
+    fig.savefig(out, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
 
@@ -271,7 +271,7 @@ def fig_retention_over_episode():
     from src.reinforcement_learning.simulated_learner import SimulatedLearner
     import pandas as _pd
 
-    N_EPISODES = 50   # reduced for speed; enough for ±1 SE bands
+    N_EPISODES = 100  # matches Table 2 sample size
     WARMUP_N   = 8
     MAX_STEPS  = 40
     SEED_BASE  = 20_000
@@ -376,7 +376,7 @@ def fig_retention_over_episode():
     ax.set_ylim(0, 1.05)
 
     out = OUT / "retention_over_episode.png"
-    fig.savefig(out, dpi=150, bbox_inches="tight")
+    fig.savefig(out, dpi=300, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved {out}")
 
