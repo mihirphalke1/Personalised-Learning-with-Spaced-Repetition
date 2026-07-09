@@ -1,0 +1,4 @@
+predictor,n_test,AUC,Brier(cal),LogLoss(cal),ECE(cal),Fail_AvgPrec,BestF1,BestF1_Precision,BestF1_Recall,Warn_below_P(recall)
+"Memory model (λ=0.05, GAT)",9089,0.5921,0.2514,1.7121,0.213,0.3401,0.4331,0.352,0.5626,0.95
+DKVMN (dedicated head),9089,0.6862,0.1981,0.7784,0.0685,0.4455,0.5058,0.3616,0.841,0.8
+DKT/DRL-SRS (reference),9089,0.6195,0.2334,0.665,0.1482,0.3911,0.4703,0.3169,0.9115,0.75
