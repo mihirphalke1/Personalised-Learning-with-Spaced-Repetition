@@ -281,8 +281,9 @@ class SimulatedLearner:
 
     def attach_transfer_graph(
         self,
-        embeddings:   "np.ndarray",
-        label_to_idx: "dict[str, int]",
+        embeddings:        "np.ndarray",
+        label_to_idx:      "dict[str, int]",
+        direction_weights: "Optional[np.ndarray]" = None,
     ) -> None:
         """Attach GAT embeddings to the learner's internal MemoryModel.
 
@@ -292,7 +293,8 @@ class SimulatedLearner:
         The transfer graph persists across reset() calls (only _states are
         cleared on reset, not the embedding matrix).
         """
-        self.memory_model.attach_transfer_graph(embeddings, label_to_idx)
+        self.memory_model.attach_transfer_graph(embeddings, label_to_idx,
+                                                direction_weights=direction_weights)
 
     # ── Session management ────────────────────────────────────────────────────
 

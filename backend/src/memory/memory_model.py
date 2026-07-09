@@ -194,8 +194,10 @@ class MemoryModel:
         self._params:        MemoryParams                       = params or MemoryParams()
         self._states:        dict[tuple[int, str], MemoryState] = {}
         # Transfer graph — populated via attach_transfer_graph()
-        self._emb_norm:      Optional[np.ndarray]    = None   # (N, D) L2-normalised
-        self._label_to_idx:  Optional[dict[str, int]] = None
+        self._emb_norm:          Optional[np.ndarray]    = None   # (N, D) L2-normalised
+        self._label_to_idx:      Optional[dict[str, int]] = None
+        self._direction_weights: Optional[np.ndarray]    = None  # (N, N) i→j multipliers
+        self._sim_matrix:        Optional[np.ndarray]    = None  # (N, N) precomputed sims
 
     # ── Factory ──────────────────────────────────────────────────────────────
 
@@ -345,8 +347,10 @@ class MemoryModel:
 
     def attach_transfer_graph(
         self,
-        embeddings:   np.ndarray,
-        label_to_idx: dict[str, int],
+        embeddings:        np.ndarray,
+        label_to_idx:      dict[str, int],
+        direction_weights: Optional[np.ndarray] = None,
+        sim_matrix:        Optional[np.ndarray] = None,
     ) -> None:
         """Attach GAT embeddings to enable cross-concept memory transfer.
 
@@ -354,10 +358,30 @@ class MemoryModel:
         a dot product at query time.  Only concepts already seen by the student
         (last_reviewed is not None) receive transfer — cold-start concepts are
         unaffected.
+
+        direction_weights, if given, is an (N, N) matrix of multipliers in
+        [0, 1] applied on top of the cosine similarity for each ordered pair
+        (i → j).  An asymmetric matrix (W[i, j] ≠ W[j, i]) makes transfer
+        direction-dependent; None (default) keeps transfer symmetric.
+
+        sim_matrix, if given, is an (N, N) precomputed pairwise similarity
+        matrix used *instead* of embedding cosine similarity (row i = sims
+        from concept i to all others).  This lets the transfer mechanism be
+        driven by any similarity source — GAT, random, or a trivial baseline
+        such as co-occurrence — without changing the update rule.  embeddings
+        is still used to establish dimension/ordering.
         """
         norms = np.linalg.norm(embeddings, axis=1, keepdims=True)
         self._emb_norm    = (embeddings / (norms + 1e-9)).astype(np.float32)
         self._label_to_idx = dict(label_to_idx)
+        self._direction_weights = (
+            None if direction_weights is None
+            else np.asarray(direction_weights, dtype=np.float32)
+        )
+        self._sim_matrix = (
+            None if sim_matrix is None
+            else np.asarray(sim_matrix, dtype=np.float32)
+        )
 
     def _propagate_transfer(
         self,
@@ -380,9 +404,12 @@ class MemoryModel:
         if lam <= 0.0:
             return
 
-        i      = self._label_to_idx[concept_label]
-        emb_i  = self._emb_norm[i]                        # (D,)
-        sims   = (self._emb_norm @ emb_i).astype(float)   # (N,) cosine similarities
+        i = self._label_to_idx[concept_label]
+        if self._sim_matrix is not None:
+            sims = self._sim_matrix[i].astype(float)      # (N,) precomputed sims
+        else:
+            emb_i = self._emb_norm[i]                     # (D,)
+            sims  = (self._emb_norm @ emb_i).astype(float)  # (N,) cosine similarities
 
         for j_label, j_idx in self._label_to_idx.items():
             if j_label == concept_label:
@@ -395,6 +422,8 @@ class MemoryModel:
                 continue
 
             w = max(0.0, float(sims[j_idx]))
+            if self._direction_weights is not None:
+                w *= float(self._direction_weights[i, j_idx])
             if w < 1e-4:
                 continue
 
