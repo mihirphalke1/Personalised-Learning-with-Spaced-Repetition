@@ -1,0 +1,4 @@
+model,AUC_all,AUC_warm,warm_frac
+fitted(rescaled),0.5302,0.5312,0.673
+v5-default(saturated),0.5365,0.5526,0.673
+difficulty-prior,0.611,0.6043,0.673

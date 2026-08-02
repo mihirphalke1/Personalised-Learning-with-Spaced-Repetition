@@ -1,0 +1,2 @@
+n_methods,spearman_rho,p_analytic,p_permutation,permutation_type,gate_verdict
+10,-0.8061,0.0049,0.00713,MC(200000),PASS (p<0.05)

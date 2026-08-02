@@ -1,0 +1,5 @@
+model,lambda,heldout_auc
+v5-default,0.0,0.62
+v5-default,0.05,0.6269
+fitted,0.0,0.6105
+fitted,0.05,0.623
