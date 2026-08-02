@@ -103,7 +103,8 @@ backend/data/processed/assistments_interactions.csv
 # Duolingo HLR interactions (176 MB — reproducible via preprocess_duolingo.py)
 backend/data/processed/duolingo_interactions.csv
 # Per-interaction prediction dumps (regenerable intermediates; aggregates are kept)
-backend/results/per_interaction_*/
+# Match at any depth so archived copies (e.g. results/archive/v5/...) are excluded too.
+backend/results/**/per_interaction_*/
 
 # =========================
 # Environment Variables
