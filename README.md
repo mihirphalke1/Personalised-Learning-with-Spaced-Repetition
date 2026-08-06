@@ -1,84 +1,61 @@
-# Personalised Learning with Spaced Repetition
+# Prediction ≠ Scheduling
 
-A robust, adaptive learning platform utilizing Spaced Repetition (SM-2 Algorithm) and Knowledge Graphs. This repository is structured as a monorepo containing a FastAPI backend and a Next.js React frontend.
+A research repository studying spaced-repetition scheduling and knowledge tracing.
 
-## Architecture
+The central finding: **predicting whether a learner will recall an item is not
+the same problem as deciding what to schedule next, and better recall predictors
+are often worse schedulers.** Across a pre-registered panel of ten methods
+(classical schedulers SM-2, Leitner, HLR, FSRS and deep KT models DKT, DKVMN,
+SAKT, AKT), recall-prediction accuracy anti-correlates with scheduling quality
+(Spearman ρ between −0.81 and −0.93) under three structurally independent
+simulators, and the direction of the effect replicates on 298k real Anki reviews
+with no simulator at all. The contribution is an analysis, not an algorithm.
 
-* `backend/`: Contains the Python backend powered by FastAPI. It handles the SQLite database, SM-2 scheduling logic, graph computations, and API routing.
-* `frontend/`: Contains the Next.js frontend application. It handles the user interface, study flashcard interactions, and D3-based graph visualisations.
+## The paper
 
-## Prerequisites
+- **Manuscript:** [`backend/results/final/Prediction_not_Scheduling_v1.docx`](backend/results/final/Prediction_not_Scheduling_v1.docx)
+  (built from prose in [`backend/scripts/build_paper_docx.py`](backend/scripts/build_paper_docx.py))
+- **Markdown draft:** [`backend/PAPER_DRAFT_v1.md`](backend/PAPER_DRAFT_v1.md)
+- **Formal theory:** [`backend/PAPER_THEORY_v1.md`](backend/PAPER_THEORY_v1.md) —
+  the recall model `logit p = m − c·g(t)` (level vs. slope) and the propositions
+  that explain why prediction and scheduling decouple
+- **Related work / contributions:** [`backend/PAPER_RELATED_WORK_v1.md`](backend/PAPER_RELATED_WORK_v1.md),
+  [`backend/PAPER_CONTRIBUTIONS_v1.md`](backend/PAPER_CONTRIBUTIONS_v1.md)
+- **Claim-to-source map:** [`backend/CLAIMS_AND_SOURCES.md`](backend/CLAIMS_AND_SOURCES.md)
 
-* Node.js (v18 or higher)
-* npm or yarn
-* Python (v3.10 or higher)
+## How the project got here
 
-## Backend Setup
+This started as a spaced-repetition study app and became a research project. The
+narrative arc is in [`TIMELINE.md`](TIMELINE.md); the technical reference for the
+pipeline, models, and experiments is in [`RESEARCH_REFERENCE.md`](RESEARCH_REFERENCE.md).
 
-The backend serves the API on port 8000 and manages the SQLite database (`gre_vocab.db`).
+## Repository layout
 
-1. Navigate to the backend directory:
-   ```bash
-   cd backend
-   ```
+```
+backend/          Research pipeline (Python) — the main body of work
+├── src/          Schedulers, memory models, simulators, baselines
+├── scripts/      Experiments, evaluation harness, figure and paper generation
+├── results/      Result sets, figures, and the final manuscript
+├── data/         Dataset loaders (raw/processed data is gitignored)
+└── README.md     Pipeline details and full reproduction commands
+TIMELINE.md       How the project evolved, and why the claims narrowed
+RESEARCH_REFERENCE.md   Technical reference for the system and experiments
+```
 
-2. Create and activate a virtual environment:
-   ```bash
-   # On macOS/Linux
-   python -m venv venv
-   source venv/bin/activate
-   
-   # On Windows
-   python -m venv venv
-   .\venv\Scripts\activate
-   ```
+## Reproducing the results
 
-3. Install the required dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+All experiment and evaluation commands live in
+[`backend/README.md`](backend/README.md). The raw ASSISTments and Duolingo data
+are not tracked (see `.gitignore`); the backend README documents how to fetch and
+preprocess them.
 
-4. **Initialize and Seed the Database:**
-   Since the SQLite database is ignored by Git, you must initialize it locally on a fresh clone. Run this from the root directory:
-   ```bash
-   python3 -m backend.seed_data
-   ```
+## Frontend prototype
 
-5. Run the development server:
-   ```bash
-   python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
-   ```
+An earlier interactive UI is not part of the research and lives on separate
+branches rather than `main`:
 
-## Frontend Setup
+- `feat/frontend-nextjs` — the Next.js prototype (snapshot from this line of work)
+- `frontend` — a Vite + React + TypeScript rewrite
+- `feat/frontend` — a fuller Vite monorepo variant
 
-The frontend runs a Next.js development server on port 3000. It expects the backend API to be running concurrently at `http://localhost:8000`.
-
-1. Navigate to the frontend directory:
-   ```bash
-   cd frontend
-   ```
-
-2. Install the necessary packages:
-   ```bash
-   npm install
-   ```
-
-3. Start the Next.js development server:
-   ```bash
-   npm run dev
-   ```
-
-4. Open your browser and navigate to `http://localhost:3000`.
-
-## Key Features
-
-* Adaptive Flashcards: Implements the SM-2 spaced repetition algorithm to optimise study intervals.
-* Knowledge Graph: Visualises relationships between concepts, words, and their synonyms/antonyms using an interactive D3.js force-directed graph.
-* Guided Learning: Recommends study sequences based on node clusters and mastery levels.
-
-## Routing and Imports
-
-Due to the monorepo restructuring, ensure you follow these rules when developing:
-* Frontend code must strictly remain inside the `frontend/` directory. All absolute path aliases (like `@/components/`) resolve relative to `frontend/src/`.
-* Backend code must remain inside the `backend/` directory. 
-* Avoid circular dependencies or accessing files outside of the respective application roots unless explicitly exported through an API.
+Pick up whichever branch you want to continue; `main` stays research-only.
