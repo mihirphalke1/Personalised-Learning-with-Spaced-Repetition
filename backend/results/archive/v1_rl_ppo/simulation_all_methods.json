@@ -1,0 +1,44 @@
+[
+  {
+    "method": "SM-2",
+    "group": "Classical",
+    "avg_episode_reward": 18.391507536160763,
+    "avg_final_retention": 0.43427060806533746,
+    "avg_correct_rate": 0.5784999999999999
+  },
+  {
+    "method": "HLR",
+    "group": "Classical",
+    "avg_episode_reward": 15.083954004468133,
+    "avg_final_retention": 0.3447362828940213,
+    "avg_correct_rate": 0.596
+  },
+  {
+    "method": "DKVMN",
+    "group": "Deep",
+    "avg_episode_reward": 4.4871352099303685,
+    "avg_final_retention": 0.16630477097896246,
+    "avg_correct_rate": 0.639
+  },
+  {
+    "method": "DKT/DRL-SRS",
+    "group": "Deep",
+    "avg_episode_reward": 8.730515699165423,
+    "avg_final_retention": 0.2601223446207051,
+    "avg_correct_rate": 0.62175
+  },
+  {
+    "method": "KARL",
+    "group": "Deep/Retrieval",
+    "avg_episode_reward": 19.246676163498133,
+    "avg_final_retention": 0.38893040797355644,
+    "avg_correct_rate": 0.5744999999999999
+  },
+  {
+    "method": "Proposed (GAT+Mem+RL)",
+    "group": "Proposed",
+    "avg_episode_reward": 17.82726953071503,
+    "avg_final_retention": 0.028604131281603017,
+    "avg_correct_rate": 0.5772537690405337
+  }
+]

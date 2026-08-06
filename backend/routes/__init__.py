@@ -1,1 +1,0 @@
-# GRE Vocab API Routes

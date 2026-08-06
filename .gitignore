@@ -16,40 +16,7 @@ CLAUDE.md
 .idea/
 
 # =========================
-# Frontend (Next.js / Node)
-# =========================
-# dependencies
-node_modules/
-frontend/node_modules/
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# Next.js build output
-.next/
-frontend/.next/
-/out/
-frontend/out/
-/build/
-frontend/build/
-
-# Typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# debug & testing
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-/coverage
-
-# =========================
-# Backend (Python / FastAPI)
+# Python
 # =========================
 # Environments
 venv/
@@ -92,6 +59,19 @@ backend/gre_vocab.db
 backend/gre_vocab.db-wal
 backend/gre_vocab.db-shm
 backend/lib/*.db
+
+# =========================
+# Research Data (ASSISTments)
+# =========================
+# Raw dataset (61 MB — public ASSISTments 2009-2010, download separately)
+backend/data/raw/
+# Processed interactions CSV (16 MB — reproducible via preprocess_assistments.py)
+backend/data/processed/assistments_interactions.csv
+# Duolingo HLR interactions (176 MB — reproducible via preprocess_duolingo.py)
+backend/data/processed/duolingo_interactions.csv
+# Per-interaction prediction dumps (regenerable intermediates; aggregates are kept)
+# Match at any depth so archived copies (e.g. results/archive/v5/...) are excluded too.
+backend/results/**/per_interaction_*/
 
 # =========================
 # Environment Variables

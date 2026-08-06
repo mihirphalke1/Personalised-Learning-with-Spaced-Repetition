@@ -1,0 +1,11 @@
+{
+  "s0_correct": 5.045210361480713,
+  "s0_incorrect": 0.0019053843570873141,
+  "stability_growth": 2.645308494567871,
+  "spacing_multiplier": 1.3741991519927979,
+  "d_growth_penalty": 1.0122801065444946,
+  "rt_weight": -0.04424985870718956,
+  "stability_decay": -0.05161842703819275,
+  "d_update_weight": 0.4032849371433258,
+  "d_mean_revert": -0.16605506837368011
+}

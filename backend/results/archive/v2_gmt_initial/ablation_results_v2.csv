@@ -1,0 +1,4 @@
+Variant,Avg Episode Reward,Avg Final Retention,Avg Correct Rate,Reward vs Full System
+"Full GMT-SRS (λ=0.3, GAT)",14.6111,0.4183,0.6098,baseline
+No transfer (λ=0),18.4579,0.4867,0.5958,+26.3%
+Random attention (λ=0.3),18.1145,0.4716,0.5988,+24.0%

@@ -1,0 +1,2 @@
+c_true_mean,auc_max,c_hat_argmax_auc,c_hat_argmax_scheduling,attenuation_ratio_auc_slope,sched_quality_at_auc_optimal,sched_quality_at_oracle_slope,scheduling_gap_oracle_vs_auc,auc_cost_to_reach_oracle,spearman_auc_vs_sched_traverse
+0.856,0.66582,0.1712,0.9844,0.2,0.6377,0.9202,0.2824,0.0762,-1.0

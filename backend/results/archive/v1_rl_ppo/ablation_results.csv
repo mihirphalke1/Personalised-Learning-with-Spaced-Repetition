@@ -1,0 +1,4 @@
+Variant,Avg Final Retention,Avg Correct Rate,Avg Episode Reward,Episode Reward vs Full
+"Memory only (no graph, no RL)",0.4088,0.5893,19.699,+8.3%
+Memory + RL (no graph),0.0778,0.5755,18.1564,−0.2%
+Full system (Memory+GAT+RL),0.0272,0.5824,18.1954,baseline

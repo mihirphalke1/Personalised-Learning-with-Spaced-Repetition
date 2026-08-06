@@ -1,0 +1,7 @@
+comparison,lambda,auc_diff,ci_lower,ci_upper,p_le_0
+GAT vs Random,0.05,0.0024,0.0002,0.0046,0.018
+GAT vs Co-occurrence,0.05,0.0026,0.0014,0.0038,0.0
+GAT vs None (λ=0),0.05,0.0069,0.0033,0.0106,0.0005
+GAT vs Random,0.3,-0.002,-0.0044,0.0004,0.952
+GAT vs Co-occurrence,0.3,0.0023,0.001,0.0037,0.0005
+GAT vs None (λ=0),0.3,0.0036,-0.0014,0.0084,0.078

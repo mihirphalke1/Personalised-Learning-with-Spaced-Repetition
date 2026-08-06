@@ -1,0 +1,4 @@
+model,heldout_auc
+FSRS-fitted,0.6727
+FSRS-default,0.6472
+difficulty-prior,0.6067

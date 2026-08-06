@@ -1,0 +1,2 @@
+n_methods,spearman_rho,p_analytic,p_permutation,permutation_type,dkt_pred,dkt_sched,dktforget_pred,dktforget_sched
+11,-0.8,0.0031,0.00468,MC(200000),0.6544,0.2992,0.71,0.1754

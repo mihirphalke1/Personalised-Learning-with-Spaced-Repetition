@@ -1,0 +1,4 @@
+method,brier,log_loss,ece,mean_pred,base_rate,fail_avg_precision,warn_precision@R<0.5,warn_recall@R<0.5,best_f1,best_f1_precision,best_f1_recall,best_f1_warn_below_R
+raw (uncalibrated),0.3431,3.5248,0.3435,0.9136,0.6754,0.4114,0.3671,0.0948,0.1894,0.4115,0.123,0.95
+isotonic,0.2186,0.6395,0.0873,0.7627,0.6754,0.4271,0.0,0.0,0.5071,0.3597,0.8596,0.9
+platt,0.2184,0.6269,0.0573,0.6895,0.6754,0.4065,0.3619,0.0907,0.4902,0.3246,1.0,0.95

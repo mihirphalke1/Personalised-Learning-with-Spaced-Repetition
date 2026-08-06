@@ -1,0 +1,6 @@
+Method,Pred_AUC,Sched_Competence,corr_Rresid_yresid
+FSRS,0.6743,0.0239,0.1491
+DifficultyPrior,0.6451,-0.0,0.0
+SM-2,0.6296,0.014,0.0923
+Leitner,0.5793,0.0106,0.0802
+HLR,0.5562,0.0017,0.0334

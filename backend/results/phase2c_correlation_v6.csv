@@ -1,0 +1,2 @@
+n,spearman_rho,p_analytic,p_permutation,simulator
+10,-0.9273,0.0001,0.00031,ACT-R (independent family)

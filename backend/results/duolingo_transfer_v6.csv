@@ -1,0 +1,2 @@
+auc_base,auc_transfer,delta_auc,ci_lo,ci_hi,n_heldout,verdict,coef_own_lexeme_prior,coef_student_ability,coef_log_gap,coef_is_cold,coef_lemma_mastery
+0.74,0.74,-0.0001,-0.0003,0.0001,127980,no reliable transfer signal,4.7377,6.0498,-0.1827,-0.1452,0.0935
