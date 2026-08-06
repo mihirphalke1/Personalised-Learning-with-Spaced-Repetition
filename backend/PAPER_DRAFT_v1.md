@@ -92,19 +92,28 @@ scheduling depends on, and when used to schedule it over-drills already-known
 items while letting near-threshold items lapse.
 
 **Contributions.**
-1. **The anti-correlation** (§3.1): ρ = −0.81 / −0.93 / −0.93 across three
+1. **A theory of the decoupling** (§2A; full detail in `PAPER_THEORY_v1.md`): recall
+   splits into a time-invariant *level* (who/what) that prediction rewards and a
+   *forgetting slope* (when) that scheduling needs; the AUC objective barely rewards
+   the slope, observational data attenuates it, and its magnitude is not identifiable
+   from competent-scheduler logs — so the anti-correlation is structural, and it is
+   confirmed on a known-slope synthetic frontier and a real-data double dissociation.
+2. **The anti-correlation** (§3.1): ρ = −0.81 / −0.93 / −0.93 across three
    independent simulator families, surviving fair-policy and time-aware controls.
-2. **A mechanistic account** (§3.2): a standardized who/what/when decomposition on
+3. **A mechanistic account** (§3.2): a standardized who/what/when decomposition on
    four datasets showing prediction is a who/what problem.
-3. **The forgetting gradient** (§3.3): forgetting becomes predictively usable only
+4. **The forgetting gradient** (§3.3): forgetting becomes predictively usable only
    where a scheduler has created it — a real-data confirmation on Anki with no
    simulator (§3.4).
-4. **An honest negative ledger** (§3.5) that rules out the "build a better model"
-   rebuttal.
+5. **Two adoptable artifacts** (§4; full detail in `PAPER_CONTRIBUTIONS_v1.md`): a
+   de-confounded **scheduling-competence (SC)** metric (held-out AUC lift beyond
+   card state; a time-blind predictor scores zero) and a **scheduler-centric
+   evaluation protocol (SCEP)**, plus **an honest negative ledger** (§3.5) that
+   rules out the "build a better model" rebuttal.
 
-We frame this as an analysis/position paper: the value is a correction to a
-field-wide assumption, and a call for scheduler-centric, circularity-controlled
-evaluation.
+The value is a correction to a field-wide assumption grounded in theory, a metric
+and protocol for scheduler-centric, circularity-controlled evaluation, and the
+evidence that the effect is structural rather than a modelling deficiency.
 
 ---
 
@@ -136,6 +145,55 @@ homework"):
   read-out; reproduces the spacing effect endogenously [Anderson & Schooler 1991,
   cf.]. Distinct from every scheduler's belief, including FSRS's single-stability
   power law.
+
+---
+
+## 2A. Why prediction and scheduling decouple (theory)
+
+*Condensed; full statements and proof sketches in `PAPER_THEORY_v1.md`.*
+
+We adopt the recall model our schedulers already assume: for gap `t`,
+`logit p(t) = m − c·g(t)`, where the **level** `m = ability − difficulty` is
+time-invariant (who/what), `g` is a monotone forgetting kernel, and the per-item
+**slope** `c` is the forgetting rate (when). Prediction is a question about the
+level; scheduling is a question about the slope.
+
+This is a **predict-then-optimize / decision-focused-learning** problem [Elmachtoub
+& Grigas 2022; Donti et al. 2017; Wilder et al. 2019; Mandi et al. 2024]: the
+training loss (recall AUC) and the decision loss (scheduling regret) differ, and we
+make the gap precise for spaced repetition.
+
+- **Prop 1 (prediction = level).** When the level varies far more than the
+  forgetting term (which §3.2 shows), an AUC-optimal predictor can set its slope
+  estimate to zero at negligible AUC cost. The objective barely rewards the slope.
+- **Prop 2 (observational attenuation).** Under a competent logging policy (long
+  gaps to strong cards), the slope estimated from observed recall is biased toward
+  zero and can flip sign, which is the flat Anki curve of §3.4, negative only after
+  de-confounding.
+- **Prop 3 (regret identity, provable).** With the level known, scheduling regret is
+  governed by the ratio of true to believed slope, a quantity AUC does not
+  constrain, so the AUC-optimal and regret-optimal predictors need not coincide. The
+  *negative* slope of the relationship (the anti-correlation) is an auxiliary
+  mechanism we **illustrate** on synthetic ground truth, not a theorem.
+- **Prop 4 (non-identifiability, exact).** Assuming an unrestricted level, under a
+  deterministic logging policy where the interval is a function of card state the
+  slope is not identified: any `c′` is absorbed by redefining `m′(s) = m(s) −
+  (c − c′)·g(t)`, leaving the likelihood unchanged. (A restricted level identifies
+  `c` only by fragile functional form, which we do not invoke.) So magnitude needs
+  interventional variation or a known-slope simulator (§3.4), while direction is
+  estimable only where a scheduler injected spacing (§3.3). *Corollary:* real,
+  near-deterministic logging (Anki's jitter, `Var(g|s)=ε>0`) identifies `c` only
+  weakly, with a variance-`O(1/ε)` estimate — which is exactly why SC is a floor on
+  scheduling value, not a measurement. This is the paper's load-bearing formal result.
+
+**Confirmation.** On synthetic data with a *known* slope, the AUC-optimal predictor
+uses a slope ≈1/5 of the truth and schedules far worse than the slope-correct oracle
+(gap +0.28–0.37; ρ = −1.0 along the tradeoff, all seeds; `run_theory_frontier.py`).
+On real data, removing who/what craters prediction (−0.09…−0.26) while removing
+forgetting does not, and a strong time-blind predictor (DifficultyPrior, AUC 0.645)
+has zero de-confounded scheduling competence (`run_shortcut_ablation.py`, §3.4).
+These are stylized first-order results, meant as a foundation that predicts the
+empirical findings rather than a general impossibility proof.
 
 ---
 

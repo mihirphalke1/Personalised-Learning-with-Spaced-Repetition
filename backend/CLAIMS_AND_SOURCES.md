@@ -30,6 +30,10 @@ All links below were verified via web search on 2026-07-28.
 | A14 | KT field-norm is AUC (survey backup) | Abdelrahman, Wang, Nunes. **Knowledge Tracing: A Survey** | ACM Comput. Surv. 55(11) Art.224, 2023, DOI 10.1145/3569576 | https://dl.acm.org/doi/10.1145/3569576 |
 | A15 | Transformer KT SOTA on EdNet by AUC | Choi et al. **SAINT** (+ SAINT+ arXiv:2010.12042) | L@S 2020, DOI 10.1145/3386527.3405945; arXiv:2002.07033 | https://arxiv.org/abs/2002.07033 · https://dl.acm.org/doi/10.1145/3386527.3405945 |
 | A16 | Leitner box system (classical scheduler) | Leitner. *So lernt man lernen* | 1972 (book) | — (historical; cite book) |
+| A17 | Predict-then-optimize: prediction loss ≠ decision regret | Elmachtoub, Grigas. **Smart "Predict, then Optimize"** | Management Science 2022, 68(1):9–26, DOI 10.1287/mnsc.2020.3922 | https://pubsonline.informs.org/doi/10.1287/mnsc.2020.3922 |
+| A18 | Task-based end-to-end learning through the optimizer | Donti, Amos, Kolter. **Task-based End-to-End Model Learning in Stochastic Optimization** | NeurIPS 2017; arXiv:1703.04529 | https://arxiv.org/abs/1703.04529 |
+| A19 | Decision-focused learning for combinatorial optimization | Wilder, Dilkina, Tambe. **Melding the Data-Decisions Pipeline** | AAAI 2019, 33:1658–1665 | https://ojs.aaai.org/index.php/AAAI/article/view/3982 |
+| A20 | DFL survey (foundations, benchmark) | Mandi, Kotary, Berden, Mulamba, Bucarey, Guns, Fioretto. **Decision-Focused Learning: Foundations, State of the Art, Benchmark and Future Opportunities** | JAIR 2024, 81:1623–1701 | https://www.jair.org/index.php/jair/article/view/15320 |
 
 **Status: A1–A15 verified with links. A16 (Leitner) is a 1972 German book — cite as
 historical reference; no DOI.**
@@ -55,6 +59,8 @@ named CSV under `results/`.
 | B10 | GMT-SRS demoted: 5/10 (BKT), 6/10 (ACT-R) | `run_phase2{b,c}_*.py` | `phase2{b,c}_*_v6.csv` |
 | B11 | Learned transfer operator null: +0.007 (ASSISTments), null (Duolingo) | transfer scripts | transfer eval CSVs |
 | B12 | ACT-R simulator validated: monotonic forgetting, spaced > massed | `actr_learner.py` sanity check | (inline) |
+| B13 | Theory frontier (known-slope synthetic): AUC-optimal slope ≈0.2×true; scheduling gap oracle−AUC +0.28–0.37; ρ(AUC,sched)=−1.0 all seeds; sensitivity: gap widens + slope attenuates toward 0 as Var(m)/Var(c·g) rises | `run_theory_frontier.py` | `theory_frontier_v6.csv`, `theory_frontier_summary_v6.csv`, `theory_frontier_sensitivity_v6.csv`, `f7_theory_frontier.png` |
+| B14 | Shortcut ablation (real data): removing who/what drops pred AUC −0.09…−0.26; removing forgetting ≈0; DifficultyPrior AUC 0.645 → sched competence 0.000 | `run_shortcut_ablation.py` (+ `run_anki_ope.py` for leg 2) | `shortcut_ablation_v6.csv`, `anki_ope_v6.csv`, `f8_shortcut_ablation.png` |
 
 ---
 

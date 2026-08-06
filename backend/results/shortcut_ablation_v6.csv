@@ -1,0 +1,4 @@
+dataset,auc_whowhat,auc_forget,auc_both,pred_drop_remove_whowhat,pred_drop_remove_forget,forget_pred_lift,base_recall
+ASSISTments,0.7176,0.463,0.721,0.258,0.0034,0.0034,0.65
+Duolingo,0.7289,0.523,0.7288,0.2057,-0.0002,-0.0002,0.928
+Anki,0.6424,0.5472,0.6376,0.0905,-0.0048,-0.0048,0.803
