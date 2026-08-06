@@ -1,207 +1,168 @@
-# Personalised Learning with Spaced Repetition — Backend
+# Prediction ≠ Scheduling — Research Pipeline (Backend)
 
-Research pipeline for **GMT-SRS** (Graph-Memory Transfer Scheduler), a
-graph-aware spaced repetition system built on the ASSISTments 2009–2010 dataset.
+Code and experiments for the paper *Prediction ≠ Scheduling: Why Better
+Knowledge-Tracing Models Make Worse Spaced-Repetition Schedulers*.
+
+The manuscript is at
+[`results/final/Prediction_not_Scheduling_v1.docx`](results/final/Prediction_not_Scheduling_v1.docx);
+the formal theory is in [`PAPER_THEORY_v1.md`](PAPER_THEORY_v1.md) and the markdown
+draft in [`PAPER_DRAFT_v1.md`](PAPER_DRAFT_v1.md).
 
 ---
 
-## Research Idea
+## The claim
 
-Classical SRS schedulers (SM-2, HLR) select the concept with the lowest current
-retrievability — a greedy argmin-R strategy.  This ignores a well-documented
-cognitive phenomenon: reviewing concept A strengthens related concepts B, C, D
-through associative memory transfer.
+Knowledge tracing (KT) is measured almost entirely by next-answer prediction
+accuracy (AUC), and that accuracy is increasingly proposed as the engine for
+review scheduling. We show the two objectives come apart. Across a pre-registered
+panel of ten recall-estimating methods, prediction accuracy **anti-correlates**
+with scheduling quality (Spearman ρ between −0.81 and −0.93; −0.73 under a
+conservative fair-policy control), and the direction of the effect replicates on
+298k real Anki reviews with no simulator at all: a strong but time-blind recall
+predictor (held-out AUC 0.645) has effectively zero de-confounded scheduling
+value.
 
-GMT-SRS replaces argmin-R with a graph-aware utility function:
+This is an analysis, not a new scheduler. An earlier graph-memory scheduler
+(GMT-SRS) and a learned transfer operator of our own are included, and both **fail
+their tests** once the simulator's own assumptions are removed. That negative
+ledger is the point: you cannot close the gap by "just training a better model."
+
+---
+
+## Why the two objectives decouple
+
+We model recall as
 
 ```
-U(i) = direct_gain(i) + transfer_gain(i)
-
-direct_gain(i)   = (1 − R_i) · p_correct(i)
-transfer_gain(i) = λ · Σ_{j≠i, j∈seen} max(0, cos(emb_i, emb_j)) · (1 − R_j) · p_correct(i)
+logit p(t) = m − c · g(t)
 ```
 
-where embeddings come from a Graph Attention Network (GAT) trained on the
-ASSISTments concept co-occurrence graph, and λ=0.3 controls transfer strength.
-A spacing penalty (linear ramp 0.3→1.0 over 3 days) prevents greedy
-hub-concentration on high-centrality nodes.
+where `m` is the **level** (learner ability minus item difficulty — the *who* and
+*what*), `c` is the per-item forgetting **slope** (the *when*), and `g` is a
+monotone forgetting kernel. Prediction accuracy is dominated by `m`, which is
+large and easy to estimate observationally. Scheduling needs `c`, whose signal is
+small in observational logs and, under a competent scheduler, is partly
+**non-identifiable** because reviews cluster near the retrievability threshold.
+Optimising for AUC therefore invests in the wrong quantity. The propositions and
+proofs are in [`PAPER_THEORY_v1.md`](PAPER_THEORY_v1.md).
 
 ---
 
-## Architecture
+## Evidence spine
 
-```
-ASSISTments data
-     │
-     ▼
-Concept graph (101 nodes, edge = co-occurrence)
-     │
-     ▼
-GAT Encoder  ──→  Node embeddings (101 × 64)
-     │                    │
-     │                    ▼
-     │         MemoryModel  ◄── cross-concept transfer
-     │         (stability S, difficulty D per student×concept)
-     │                    │
-     ▼                    ▼
-Harness eval          GMTScheduler.select()
-(R-prediction)        (graph-aware utility + spacing)
-     │                    │
-     ▼                    ▼
-AUC-ROC, MAE     SimulatedLearner episodes
-Forgetting Rate  → Avg Final Retention
-                 → Avg Episode Reward
-```
+| Component | What it shows | Script(s) |
+|-----------|---------------|-----------|
+| Synthetic frontier | With the true slope known, the AUC-optimal fit recovers only a fraction of it; scheduling loss and prediction loss trade off (ρ = −1.0). | `run_theory_frontier.py` |
+| Method panel × simulators | Prediction/scheduling anti-correlation across ten methods under three independent simulators. | `run_phase1_gate.py`, `run_phase2b_independent_sim.py`, `run_phase2c_actr_sim.py` |
+| Cross-dataset decomposition | Recall variance is dominated by *who*/*what*, not *when*, across four datasets. | `run_mechanism_crossdataset.py` |
+| Real-data direction check | On 298k Anki reviews, a strong recall predictor has ~zero de-confounded scheduling value. | `run_anki_prediction.py`, `run_anki_ope.py` |
+| Shortcut ablation | Double dissociation: removing *who*/*what* craters prediction but not scheduling competence. | `run_shortcut_ablation.py` |
+
+The three simulator families are structurally independent so the result cannot be
+an artifact of any one model's assumptions:
+`reinforcement_learning/simulated_learner.py` (continuous stability/difficulty),
+`bkt_learner.py` (Bayesian Knowledge Tracing), and `actr_learner.py` (ACT-R
+base-level activation).
 
 ---
 
-## Development Trajectory
+## Method panel
 
-| Version | System | GMT-SRS Retention | Key Finding |
-|---------|--------|-------------------|-------------|
-| v1 | RL-PPO | 0.029 | RL agent failed to learn; reward too sparse |
-| v2 | GMT-SRS (graph utility) | 0.418 | Scheduler–learner model mismatch; ablation inverted |
-| v3 | + symmetric learner transfer | 0.799 | Mismatch fixed; hub-concentration bias identified |
-| **v4** | **+ spacing penalty** | **0.855** | **Hub-concentration fixed; all ablation variants correctly ordered** |
+Ten recall-estimating methods in `src/baselines/`:
 
----
+| Family | Methods |
+|--------|---------|
+| Classical SRS | `sm2`, `leitner`, `hlr`, `fsrs` |
+| Deep KT | `dkt`, `dkt_forget`, `dkvmn`, `sakt`, `akt` |
+| Retrieval / graph | `karl`, `gmt_srs` (our earlier scheduler, in the negative ledger) |
 
-## Final Results
-
-**Scheduling quality** (simulation, 100 episodes × 40 steps):
-
-| Method | Avg Final Retention | Rank |
-|--------|---------------------|------|
-| **GMT-SRS (proposed)** | **0.855** | **1** |
-| SM-2 | 0.826 | 2 |
-| KARL | 0.731 | 3 |
-| HLR | 0.618 | 4 |
-| DKT/DRL-SRS | 0.455 | 5 |
-| DKVMN | 0.292 | 6 |
-
-**R-prediction accuracy** (harness, 51,787 test interactions):
-
-| Method | AUC-ROC | Forgetting Rate | Avg R at Review |
-|--------|---------|-----------------|-----------------|
-| DKVMN | **0.756** | 0.223 | 0.661 |
-| DKT/DRL-SRS | 0.681 | 0.389 | 0.603 |
-| HLR | 0.677 | 0.219 | 0.772 |
-| **GMT-SRS** | 0.651 | **0.130** | **0.860** |
-| SM-2 | 0.614 | 0.164 | 0.835 |
-| KARL | 0.577 | 0.161 | 0.838 |
-
-Full tables and figures: `results/final/`
+Threshold scheduling for prediction-based methods is in `spacing_policy.py`.
 
 ---
 
-## Reproducibility
+## Reproducing the results
 
-All commands run from `backend/` with the venv active:
+All commands run from `backend/` with the venv active. Raw datasets are not
+tracked (see the repo `.gitignore`); preprocess them first.
 
 ```bash
-# Activate environment
 source venv/bin/activate
 
-# 0. Preprocess raw ASSISTments data → data/processed/
+# 0. Preprocess raw data → data/processed/
 python scripts/preprocess_assistments.py
+python scripts/preprocess_duolingo.py          # optional second real dataset
 
-# 1. Build concept co-occurrence graph
-python scripts/build_concept_graph.py
+# 1. Fit the memory / recall models used by the simulators and analyses
+python scripts/fit_memory_model.py
+python scripts/fit_anki.py                      # real Anki reviews
+python scripts/fit_duolingo.py
+python scripts/fit_dsr.py
 
-# 2. Train GAT encoder → results/gat_encoder.pt
-python scripts/train_gat_encoder.py
+# 2. Core theory experiments
+python scripts/run_theory_frontier.py           # synthetic known-slope frontier
+python scripts/run_shortcut_ablation.py         # who/what vs when double dissociation
+python scripts/run_mechanism_crossdataset.py    # variance decomposition across datasets
 
-# 3. Train SimulatedLearner + CognitiveLoadEstimator
-python scripts/demo_simulated_learner.py   # saves results/simulated_learner.json
-python scripts/demo_cognitive_load.py       # saves results/cognitive_load_estimator.json
+# 3. Panel × independent simulators
+python scripts/run_phase1_gate.py
+python scripts/run_phase2b_independent_sim.py    # BKT simulator
+python scripts/run_phase2c_actr_sim.py           # ACT-R simulator
 
-# 4. Train deep baselines (DKT, DKVMN) → results/dkt_sim.pt, dkvmn_sim.pt
-python scripts/run_deep_baselines.py
+# 4. Real-data direction check (Anki, no simulator)
+python scripts/run_anki_prediction.py            # held-out recall AUC
+python scripts/run_anki_ope.py                   # de-confounded (FWL) scheduling value
 
-# 5. Run final evaluation (v4) → results/simulation_results_v4.csv etc.
-python scripts/run_evaluation_v4.py
-
-# 6. Generate publication figures → results/final/figures/
-python scripts/generate_figures_v4.py
+# 5. Statistics, figures, and the manuscript
+python scripts/bootstrap_ci.py
+python scripts/significance_tests.py
+python scripts/generate_figures_v6.py
+python scripts/build_paper_docx.py               # writes results/final/*.docx
 ```
 
-Expected runtime: steps 2–4 take ~5 min each on CPU; step 5 takes ~2 min.
+Result artifacts land in `results/` (aggregates and CSVs are tracked; large
+per-interaction dumps are gitignored). Superseded v1–v5 runs are in
+`results/archive/` and `scripts/archive/`.
 
 ---
 
-## Directory Structure
+## Directory structure
 
 ```
 backend/
 ├── data/
-│   ├── raw/                    ASSISTments 2009-2010 CSV
-│   └── processed/              assistments_interactions.csv
-├── results/
-│   ├── final/
-│   │   ├── tables/             harness_results.csv, simulation_results.csv, ablation_results.csv
-│   │   ├── figures/            main_results.png, transfer_mechanism.png, ablation.png,
-│   │   │                       retention_over_episode.png
-│   │   └── narrative.md        Written summary of final results
-│   ├── archive/
-│   │   ├── v1_rl_ppo/          RL-PPO baseline results
-│   │   ├── v2_gmt_initial/     GMT-SRS v2 (scheduler–learner mismatch)
-│   │   └── v3_gmt_symmetric/   GMT-SRS v3 (symmetric transfer, hub-concentration)
-│   ├── gat_encoder.pt          Trained GAT (embeddings + node_labels)
-│   ├── simulated_learner.json
-│   ├── cognitive_load_estimator.json
-│   ├── dkt_sim.pt
-│   └── dkvmn_sim.pt
+│   └── processed/              concept_graph.pkl, concept_id_map.csv (raw data gitignored)
 ├── src/
-│   ├── memory/
-│   │   └── memory_model.py     Forgetting curve + cross-concept transfer
-│   ├── baselines/
-│   │   ├── gmt_srs.py          GMT-SRS scheduler (proposed)
-│   │   ├── sm2.py
-│   │   ├── hlr.py
-│   │   ├── karl.py
-│   │   ├── dkt.py
-│   │   └── dkvmn.py
-│   ├── cognitive_load/
-│   │   └── estimator.py
-│   └── reinforcement_learning/
-│       ├── simulated_learner.py
-│       └── environment.py
-└── scripts/
-    ├── run_evaluation_v4.py    Main evaluation script (final)
-    ├── generate_figures_v4.py  Publication figures
-    └── ...
+│   ├── baselines/              the ten methods + spacing_policy
+│   ├── memory/                 recall / forgetting model with cross-concept transfer
+│   ├── graph/                  concept co-occurrence graph + GAT encoder
+│   ├── cognitive_load/         load estimator
+│   ├── data_processing/        dataset loaders
+│   ├── evaluation/             scheduling + prediction harness
+│   └── reinforcement_learning/ three independent simulators + environment
+├── scripts/                    experiments, statistics, figures, paper builder
+│                               (older v1–v5 runs under scripts/archive/)
+├── results/
+│   ├── final/                  manuscript docx + figures/v6/
+│   └── archive/                v1–v5 result sets
+├── PAPER_THEORY_v1.md          formal model and propositions
+├── PAPER_DRAFT_v1.md           markdown manuscript
+├── PAPER_RELATED_WORK_v1.md
+├── PAPER_CONTRIBUTIONS_v1.md
+└── CLAIMS_AND_SOURCES.md       every claim mapped to its source
 ```
 
 ---
 
-## Baseline Descriptions
+## Contributions
 
-| Method | Type | Selection Rule |
-|--------|------|----------------|
-| **GMT-SRS** | Proposed | argmax U(i) = direct_gain + transfer_gain, with spacing penalty |
-| SM-2 | Classical SRS | Exponentially growing intervals after correct review |
-| HLR | Classical SRS | Half-life regression on (correct, time_delta) features |
-| KARL | Deep/Retrieval | Sentence-transformer concept embeddings + argmin distance to forgotten concepts |
-| DKT/DRL-SRS | Deep | LSTM knowledge tracer; argmin P(correct) |
-| DKVMN | Deep | Dynamic key-value memory network; argmin P(correct) |
+1. **A theory** for why prediction and scheduling decouple (level vs. slope, and
+   the non-identifiability of the slope under competent scheduling).
+2. **Scheduling Competence (SC)** — a de-confounded (Frisch–Waugh–Lovell) metric
+   that isolates the scheduling-relevant *when* signal from *who*/*what*, with its
+   own stated limitation (low power on already competently-scheduled logs).
+3. **A Scheduler-Centric Evaluation Protocol (SCEP)** for reporting scheduling
+   quality separately from prediction AUC (secondary).
 
----
-
-## Open Problems
-
-1. **Episode reward vs retention trade-off**: KARL achieves the highest episode
-   reward (16.05) by selecting easier items that generate frequent correct
-   answers, but sacrifices long-term retention (0.731).  A Pareto-optimal
-   objective that jointly maximises both is an open design question.
-
-2. **Transfer asymmetry**: The current model applies the same λ=0.3 to all
-   concept pairs weighted by cosine similarity.  Asymmetric transfer (A→B
-   stronger than B→A based on prerequisite structure) would better reflect
-   actual learning dependencies.
-
-3. **Personalised λ**: Transfer strength varies by student.  A student-specific
-   λ learned from interaction history could further improve personalisation.
-
-4. **Beyond greedy selection**: The spacing penalty is a local heuristic.
-   A planning-based approach (MCTS or DP over the concept graph) would optimise
-   the full K-step lookahead but at higher computational cost.
+See [`PAPER_CONTRIBUTIONS_v1.md`](PAPER_CONTRIBUTIONS_v1.md). For the project's
+full history — from study app to this analysis — see
+[`../TIMELINE.md`](../TIMELINE.md) and [`../RESEARCH_REFERENCE.md`](../RESEARCH_REFERENCE.md).
