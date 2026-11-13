@@ -1,8 +1,0 @@
-Method,Group,Avg Final Retention,Avg Correct Rate,Avg Episode Reward
-Proposed GMT-SRS (belief λ=0.05),Proposed,0.6581,0.6045,17.3423
-Proposed GMT-SRS (belief λ=0.3),Proposed,0.6532,0.6128,14.9247
-SM-2,Classical,0.5912,0.6,17.9601
-KARL,Deep/Retrieval,0.5107,0.5933,19.492
-HLR,Classical,0.4517,0.6075,15.0388
-DKT/DRL-SRS,Deep,0.2992,0.6335,7.8668
-DKVMN,Deep,0.1833,0.6435,3.4252

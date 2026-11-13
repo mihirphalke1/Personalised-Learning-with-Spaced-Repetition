@@ -1,4 +1,0 @@
-predictor,n_test,AUC,Brier(cal),LogLoss(cal),ECE(cal),MeanPred(raw),Fail_AvgPrec,BestF1,BestF1_Precision,BestF1_Recall,Warn_below_P(recall)
-MemoryModel (forgetting),73923,0.5039,0.0584,0.2338,0.0121,0.5883,0.0652,0.1181,0.063,0.9422,0.95
-HLR,73923,0.5089,0.0585,0.2341,0.0122,0.6577,0.0635,0.1227,0.0662,0.8466,0.95
-SM-2,73923,0.5072,0.0583,0.2328,0.0113,0.5744,0.0645,0.1217,0.065,0.9394,0.95

@@ -16,9 +16,8 @@ Architecture
     y_t[j] = P(correct for concept j | history up to t)
     → serves as R estimate for any concept given student's current state.
 
-    This is trained to minimise BCE(y_t[q_t], r_t) — at each step, the
-    model's prediction for the observed concept is compared to the actual
-    outcome.
+    Training minimises BCE(y_t[q_{t+1}], r_{t+1}). The state after response
+    t predicts the next response, matching the predict-before-update harness.
 
 Harness interface
 -----------------
@@ -94,11 +93,24 @@ def _build_sequences(
         r = grp["correct"].astype(int).tolist()
         q = q[-max_seq_len:]
         r = r[-max_seq_len:]
+        if len(q) < 2:
+            continue
         seqs.append((
             torch.tensor(q, dtype=torch.long),
             torch.tensor(r, dtype=torch.long),
         ))
     return seqs
+
+
+def _next_response_batch(batch, device):
+    """Align observed histories with next responses; zero is a valid concept."""
+    q = pad_sequence([s[0][:-1] for s in batch], batch_first=True).to(device)
+    r = pad_sequence([s[1][:-1] for s in batch], batch_first=True).to(device)
+    next_q = pad_sequence([s[0][1:] for s in batch], batch_first=True).to(device)
+    next_r = pad_sequence([s[1][1:] for s in batch], batch_first=True).to(device)
+    lengths = torch.tensor([len(s[0]) - 1 for s in batch], device=device)
+    mask = torch.arange(q.shape[1], device=device)[None, :] < lengths[:, None]
+    return q, r, next_q, next_r, mask
 
 
 def train_dkt(
@@ -119,6 +131,8 @@ def train_dkt(
 
     model = DKTModel(n_concepts, hidden_dim, dropout).to(device)
     seqs  = _build_sequences(df, label_to_idx)
+    if not seqs:
+        raise ValueError("DKT training requires a learner with at least two interactions")
     opt   = torch.optim.Adam(model.parameters(), lr=lr, weight_decay=1e-5)
     crit  = nn.BCELoss()
 
@@ -130,20 +144,12 @@ def train_dkt(
 
         for start in range(0, len(idx), batch_size):
             batch_idx = idx[start : start + batch_size]
-            qs = [seqs[i][0] for i in batch_idx]
-            rs = [seqs[i][1] for i in batch_idx]
-            q_pad = pad_sequence(qs, batch_first=True, padding_value=0).to(device)
-            r_pad = pad_sequence(rs, batch_first=True, padding_value=0).to(device)
-            mask  = q_pad.sum(-1) > 0   # at least one valid token per sample
-
-            y   = model(q_pad, r_pad)   # (B, T, N)
-            # Predict the observed concept's correctness at each step
-            y_q = y.gather(-1, q_pad.unsqueeze(-1)).squeeze(-1)  # (B, T)
-            # Mask padded positions: only predict on positions with valid concept
-            pos_mask = (q_pad != 0) | (
-                torch.arange(q_pad.shape[1], device=device).unsqueeze(0) == 0
+            q_pad, r_pad, next_q, next_r, mask = _next_response_batch(
+                [seqs[i] for i in batch_idx], device
             )
-            loss = crit(y_q[pos_mask], r_pad[pos_mask].float())
+            y = model(q_pad, r_pad)
+            y_q = y.gather(-1, next_q.unsqueeze(-1)).squeeze(-1)
+            loss = crit(y_q[mask], next_r[mask].float())
             opt.zero_grad()
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

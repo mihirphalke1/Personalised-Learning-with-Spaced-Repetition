@@ -99,33 +99,28 @@ Full tables and figures: `results/final/`
 All commands run from `backend/` with the venv active:
 
 ```bash
-# Activate environment
-source venv/bin/activate
-
-# 0. Preprocess raw ASSISTments data → data/processed/
-python scripts/preprocess_assistments.py
-
-# 1. Build concept co-occurrence graph
-python scripts/build_concept_graph.py
-
-# 2. Train GAT encoder → results/gat_encoder.pt
-python scripts/train_gat_encoder.py
-
-# 3. Train SimulatedLearner + CognitiveLoadEstimator
-python scripts/demo_simulated_learner.py   # saves results/simulated_learner.json
-python scripts/demo_cognitive_load.py       # saves results/cognitive_load_estimator.json
-
-# 4. Train deep baselines (DKT, DKVMN) → results/dkt_sim.pt, dkvmn_sim.pt
-python scripts/run_deep_baselines.py
-
-# 5. Run final evaluation (v4) → results/simulation_results_v4.csv etc.
-python scripts/run_evaluation_v4.py
-
-# 6. Generate publication figures → results/final/figures/
-python scripts/generate_figures_v4.py
+python -m venv venv && source venv/bin/activate
+pip install -r requirements.txt
+pip install pykt-toolkit==0.0.38     # SAKT/AKT adapters
 ```
 
-Expected runtime: steps 2–4 take ~5 min each on CPU; step 5 takes ~2 min.
+Raw data is not included. Place it where the loaders expect:
+
+- `data/processed/assistments_interactions.csv` (from `scripts/preprocess_assistments.py`)
+- `data/processed/duolingo_interactions.csv` (from `scripts/preprocess_duolingo.py`)
+- `data/raw/ednet_sample/100000개_featureadd.csv`
+- Anki float-delta-t collections listed, with SHA256 hashes, in
+  `results/review_revision_20260925/anki_manifest.json`
+
+Run from `backend/`, in this order (each stage writes to its versioned results folder,
+so copy the saved results aside before regenerating):
+
+1. `results/review_revision_20260925/README.md`: panel, Anki, mechanism and fitted-model pipelines.
+2. `results/seed_policy_20260926/README.md`: `seed_policy.py`, `seed_f3.py`, `seed_summary.py`, `seed_sc.py`, `seed_sc_summary.py`.
+3. `scripts/review_revision/audit_*.py`: shared-log diagnostics and corrected figures. These supersede earlier mixed-log SC results.
+4. Compare the new summaries with the saved ones. Bootstrap intervals hold weights fixed, and the 81 checkpoint combinations per family are sensitivity settings, not independent datasets.
+
+The paper's figures are saved in each results folder's `figures/` directory (Figure 1 is a hand-drawn schematic with no generator here).
 
 ---
 
@@ -133,43 +128,16 @@ Expected runtime: steps 2–4 take ~5 min each on CPU; step 5 takes ~2 min.
 
 ```
 backend/
-├── data/
-│   ├── raw/                    ASSISTments 2009-2010 CSV
-│   └── processed/              assistments_interactions.csv
-├── results/
-│   ├── final/
-│   │   ├── tables/             harness_results.csv, simulation_results.csv, ablation_results.csv
-│   │   ├── figures/            main_results.png, transfer_mechanism.png, ablation.png,
-│   │   │                       retention_over_episode.png
-│   │   └── narrative.md        Written summary of final results
-│   ├── archive/
-│   │   ├── v1_rl_ppo/          RL-PPO baseline results
-│   │   ├── v2_gmt_initial/     GMT-SRS v2 (scheduler–learner mismatch)
-│   │   └── v3_gmt_symmetric/   GMT-SRS v3 (symmetric transfer, hub-concentration)
-│   ├── gat_encoder.pt          Trained GAT (embeddings + node_labels)
-│   ├── simulated_learner.json
-│   ├── cognitive_load_estimator.json
-│   ├── dkt_sim.pt
-│   └── dkvmn_sim.pt
+├── data/processed/             created by the preprocess scripts (not shipped)
+├── results/                    see ../README.md
+├── ablations/                  simcore.py, metrics.py, panel.py, test_*.py (reproduction checks)
 ├── src/
-│   ├── memory/
-│   │   └── memory_model.py     Forgetting curve + cross-concept transfer
-│   ├── baselines/
-│   │   ├── gmt_srs.py          GMT-SRS scheduler (proposed)
-│   │   ├── sm2.py
-│   │   ├── hlr.py
-│   │   ├── karl.py
-│   │   ├── dkt.py
-│   │   └── dkvmn.py
-│   ├── cognitive_load/
-│   │   └── estimator.py
-│   └── reinforcement_learning/
-│       ├── simulated_learner.py
-│       └── environment.py
-└── scripts/
-    ├── run_evaluation_v4.py    Main evaluation script (final)
-    ├── generate_figures_v4.py  Publication figures
-    └── ...
+│   ├── memory/                 Forgetting curve + cross-concept transfer
+│   ├── baselines/              GMT-SRS, SM-2, Leitner, HLR, FSRS, KARL, DKT, DKT-Forget, DKVMN, SAKT, AKT
+│   ├── cognitive_load/         Cognitive load estimator
+│   ├── reinforcement_learning/ Simulated learners (default, BKT, ACT-R)
+│   └── evaluation/             Evaluation harness
+└── scripts/                    Experiments, fitting, preprocessing, review_revision/
 ```
 
 ---

@@ -1,4 +1,4 @@
 dataset,auc_difficulty_only,auc_whowhat,auc_forget,delta_auc,base_recall,coef_item_difficulty,coef_user_ability,coef_log_gap,coef_is_cold
 ASSISTments,0.626,0.7176,0.721,0.0034,0.65,0.416,0.64,-0.02,-0.185
 Duolingo,0.6262,0.7289,0.7288,-0.0002,0.928,0.287,0.501,-0.05,-0.043
-Anki,0.6126,0.6424,0.6376,-0.0048,0.803,1.364,0.082,-0.366,-0.751
+Anki,0.6041,0.6369,0.6304,-0.0065,0.824,1.377,0.077,-0.335,-0.757

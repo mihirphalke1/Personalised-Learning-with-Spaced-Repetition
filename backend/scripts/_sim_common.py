@@ -2,11 +2,10 @@
 Shared simulation protocol for v5 experiments (factorial ablation, robustness
 grid).
 
-This is the *exact* episode protocol from run_evaluation_v4.py — same warmup,
-same reward, same seeding discipline — factored out so every v5 experiment is
-paired with the v4 runs (episode index i uses ep_rng seed SEED_BASE+i and
-learner rng seed SEED_BASE+i+100_000 regardless of scheduler, so per-episode
-retention values are comparable across methods and experiments).
+This uses the v4 warmup, reward, and paired episode seeds. The learner RNG is
+now set before reset so ACT-R ability draws are reproducible; this corrects
+the earlier F3 results. Episode index i uses ep_rng seed SEED_BASE+i and
+learner rng seed SEED_BASE+i+100_000 regardless of scheduler.
 
 Not a CLI script; imported by run_ablation_factorial.py / run_robustness_grid.py.
 """
@@ -126,15 +125,24 @@ def run_sim(
     load_est:   CognitiveLoadEstimator,
     all_labels: list[str],
     sched_seed: int,
+    n_episodes: int | None = None,
+    seed_base:  int | None = None,
 ) -> tuple[dict, list[float]]:
+    """Run paired episodes with explicit control over replicate count and seed.
+
+    Defaults use 100 episodes and SEED_BASE=20_000. Setting the learner RNG
+    before reset makes ACT-R ability draws reproducible across runs.
+    """
+    n_ep = N_EPISODES if n_episodes is None else int(n_episodes)
+    base = SEED_BASE if seed_base is None else int(seed_base)
     has_select = hasattr(sched, "select") and callable(sched.select)
     rewards, retentions, corrects = [], [], []
 
-    for ep in range(N_EPISODES):
+    for ep in range(n_ep):
         student_id = sched_seed * 10_000 + ep
-        ep_rng     = np.random.default_rng(SEED_BASE + ep)
+        ep_rng     = np.random.default_rng(base + ep)
+        learner.rng = np.random.default_rng(base + ep + 100_000)
         learner.reset(student_id=student_id)
-        learner.rng = np.random.default_rng(SEED_BASE + ep + 100_000)
         load_est.reset()
         seen: list[str] = []
 

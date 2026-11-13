@@ -1,4 +1,0 @@
-Variant,Avg Final Retention,Avg Episode Reward,Avg Correct Rate
-"Full GMT-SRS (λ=0.05, GAT, spacing)",0.6581,17.3423,0.6045
-"Random attention (λ=0.05, spacing)",0.6456,16.7574,0.6095
-"No transfer (λ=0, spacing)",0.6377,16.5225,0.6092

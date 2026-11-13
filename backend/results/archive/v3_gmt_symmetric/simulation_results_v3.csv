@@ -1,7 +1,0 @@
-Method,Group,Avg Final Retention,Avg Correct Rate,Avg Episode Reward
-SM-2,Classical,0.8255,0.6218,13.3811
-Proposed (GMT-SRS),Proposed,0.7986,0.622,12.7335
-KARL,Deep/Retrieval,0.7311,0.6103,16.0497
-HLR,Classical,0.6178,0.6163,13.1134
-DKT/DRL-SRS,Deep,0.4551,0.6382,7.103
-DKVMN,Deep,0.2922,0.6453,3.5998

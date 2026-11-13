@@ -53,6 +53,12 @@ from pykt.models.dkvmn import DKVMN
 logger = logging.getLogger(__name__)
 
 
+def _valid_mask(sequences: list[torch.Tensor], width: int, device: torch.device) -> torch.Tensor:
+    """Mask padding by length so concept index zero remains a valid observation."""
+    lengths = torch.tensor([len(q) for q in sequences], device=device)
+    return torch.arange(width, device=device).unsqueeze(0) < lengths.unsqueeze(1)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # Training
 # ─────────────────────────────────────────────────────────────────────────────
@@ -115,8 +121,8 @@ def train_dkvmn(
             rs = [seqs[i][1] for i in batch_idx]
             q_pad = pad_sequence(qs, batch_first=True, padding_value=0).to(device)
             r_pad = pad_sequence(rs, batch_first=True, padding_value=0).to(device)
-            # Mask padding positions
-            mask = (q_pad != 0) | (torch.arange(q_pad.shape[1], device=device).unsqueeze(0) == 0)
+            # Concept index zero is valid. Padding is defined by sequence length.
+            mask = _valid_mask(qs, q_pad.shape[1], device)
 
             p = model(q_pad, r_pad.long())          # (batch, seq_len)
             loss = crit(p[mask], r_pad[mask])

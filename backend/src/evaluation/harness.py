@@ -82,6 +82,14 @@ class EvalResult:
     avg_r_at_review:         float
     cognitive_load_alignment: float   # NaN placeholder
 
+    # ── ablation seam ────────────────────────────────────────────────────────
+    # Held-out prediction arrays and the extended metric registry.  Optional and
+    # defaulted so existing callers that build EvalResult positionally are
+    # unaffected; see ablations/metrics.py.
+    y_true:  np.ndarray | None = None
+    r_pred:  np.ndarray | None = None
+    metrics: dict | None = None
+
     def __str__(self) -> str:
         lines = [
             f"  Scheduler               : {self.scheduler_name}",
@@ -129,6 +137,7 @@ class EvaluationHarness:
         warmup_frac:  float = 0.8,
         min_test_n:   int   = 1,
         output_path:  Path | None = None,
+        metric_registry: bool = False,
     ) -> EvalResult:
         """Run the evaluation.
 
@@ -140,6 +149,11 @@ class EvaluationHarness:
             Fraction of each student's interactions used for warmup.
         min_test_n : int
             Students with fewer than this many test interactions are skipped.
+        metric_registry : bool
+            If True, also compute log-loss, Brier, ECE (two binning schemes) and
+            the calibration slope from the same held-out arrays, and attach them
+            as `result.metrics`.  The arrays themselves are always attached as
+            `result.y_true` / `result.r_pred`.
 
         Returns
         -------
@@ -229,6 +243,11 @@ class EvaluationHarness:
             }).to_csv(output_path, index=False)
             logger.info("[%s] saved per-interaction data → %s", self.scheduler_name, output_path)
 
+        metrics = None
+        if metric_registry:
+            from ablations.metrics import compute_all
+            metrics = compute_all(y_arr, R_arr)
+
         return EvalResult(
             scheduler_name          = self.scheduler_name,
             n_students              = n_students_evaluated,
@@ -238,4 +257,7 @@ class EvaluationHarness:
             forgetting_rate         = forgetting_rate,
             avg_r_at_review         = avg_r_at_review,
             cognitive_load_alignment= float("nan"),
+            y_true                  = y_arr,
+            r_pred                  = R_arr,
+            metrics                 = metrics,
         )

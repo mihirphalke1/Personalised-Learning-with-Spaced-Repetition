@@ -1,2 +1,0 @@
-auc_blind,auc_forget,delta_auc,ci_lo,ci_hi,fail_avgprec,alarm_bestF1,alarm_precision,alarm_recall,ece_cal,coef_card_prior,coef_user_ability,coef_is_cold,coef_log_delta_t,coef_log_i,coef_last_rating
-0.6512,0.6378,-0.0134,-0.014,-0.0128,0.3017,0.375,0.283,0.554,0.0896,1.411,0.083,-0.716,-0.505,0.226,0.135

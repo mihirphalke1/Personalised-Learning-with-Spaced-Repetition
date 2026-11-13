@@ -1,7 +1,0 @@
-contrast,statistic,p_value,median_diff
-Transfer effect | spacing on  (T+S+ vs T-S+),3290.0,0.004265245258326615,0.01537328521445841
-Transfer effect | spacing off (T+S- vs T-S-),2700.0,0.2736846455404088,0.0034194749080969644
-Spacing effect | transfer on  (T+S+ vs T+S-),3351.0,0.002255278472973441,0.012680488708421145
-Spacing effect | transfer off (T-S+ vs T-S-),3150.0,0.015819061838466597,0.010889401498483775
-GAT vs random | spacing on    (T+S+ vs R+S+),2786.0,0.18475201371702799,0.009361321379868282
-GAT vs random | spacing off   (T+S- vs R+S-),2259.0,0.8197977023732099,-0.002506717953042248
