@@ -1,0 +1,415 @@
+{
+  "weights": [
+    -1.3367793266734516,
+    0.17353596296864895,
+    -0.05029329926080205,
+    2.2478476868429733
+  ],
+  "window": 5,
+  "concept_stats": {
+    "Absolute Value": {
+      "median_rt_ms": 6983.0,
+      "iqr_rt_ms": 9078.0
+    },
+    "Addition Whole Numbers": {
+      "median_rt_ms": 20998.0,
+      "iqr_rt_ms": 31571.0
+    },
+    "Addition and Subtraction Fractions": {
+      "median_rt_ms": 32248.0,
+      "iqr_rt_ms": 50457.25
+    },
+    "Addition and Subtraction Integers": {
+      "median_rt_ms": 11035.0,
+      "iqr_rt_ms": 13704.0
+    },
+    "Addition and Subtraction Positive Decimals": {
+      "median_rt_ms": 21218.5,
+      "iqr_rt_ms": 25583.25
+    },
+    "Algebraic Simplification": {
+      "median_rt_ms": 40650.0,
+      "iqr_rt_ms": 62182.25
+    },
+    "Algebraic Solving": {
+      "median_rt_ms": 72000.0,
+      "iqr_rt_ms": 85589.0
+    },
+    "Angles - Obtuse, Acute, and Right": {
+      "median_rt_ms": 4294.0,
+      "iqr_rt_ms": 1629.0
+    },
+    "Angles on Parallel Lines Cut by a Transversal": {
+      "median_rt_ms": 11000.0,
+      "iqr_rt_ms": 13187.5
+    },
+    "Area Circle": {
+      "median_rt_ms": 32218.0,
+      "iqr_rt_ms": 38537.5
+    },
+    "Area Irregular Figure": {
+      "median_rt_ms": 43823.0,
+      "iqr_rt_ms": 65616.25
+    },
+    "Area Parallelogram": {
+      "median_rt_ms": 31489.5,
+      "iqr_rt_ms": 24423.5
+    },
+    "Area Rectangle": {
+      "median_rt_ms": 19272.0,
+      "iqr_rt_ms": 20705.0
+    },
+    "Area Trapezoid": {
+      "median_rt_ms": 60748.0,
+      "iqr_rt_ms": 70549.0
+    },
+    "Area Triangle": {
+      "median_rt_ms": 28668.0,
+      "iqr_rt_ms": 23674.25
+    },
+    "Box and Whisker": {
+      "median_rt_ms": 11398.0,
+      "iqr_rt_ms": 14069.0
+    },
+    "Calculations with Similar Figures": {
+      "median_rt_ms": 23460.5,
+      "iqr_rt_ms": 31499.5
+    },
+    "Choose an Equation from Given Information": {
+      "median_rt_ms": 16970.0,
+      "iqr_rt_ms": 16387.0
+    },
+    "Circle Graph": {
+      "median_rt_ms": 36844.0,
+      "iqr_rt_ms": 48183.0
+    },
+    "Circumference": {
+      "median_rt_ms": 23197.0,
+      "iqr_rt_ms": 31828.0
+    },
+    "Complementary and Supplementary Angles": {
+      "median_rt_ms": 19999.0,
+      "iqr_rt_ms": 26342.75
+    },
+    "Congruence": {
+      "median_rt_ms": 8198.0,
+      "iqr_rt_ms": 9487.5
+    },
+    "Conversion of Fraction Decimals Percents": {
+      "median_rt_ms": 13029.5,
+      "iqr_rt_ms": 18726.75
+    },
+    "Counting Methods": {
+      "median_rt_ms": 21735.0,
+      "iqr_rt_ms": 45203.0
+    },
+    "D.4.8-understanding-concept-of-probabilities": {
+      "median_rt_ms": 10885.0,
+      "iqr_rt_ms": 9532.0
+    },
+    "Distributive Property": {
+      "median_rt_ms": 15678.5,
+      "iqr_rt_ms": 1000.0
+    },
+    "Divisibility Rules": {
+      "median_rt_ms": 11140.0,
+      "iqr_rt_ms": 24444.0
+    },
+    "Division Fractions": {
+      "median_rt_ms": 27210.0,
+      "iqr_rt_ms": 34692.0
+    },
+    "Effect of Changing Dimensions of a Shape Prportionally": {
+      "median_rt_ms": 16323.0,
+      "iqr_rt_ms": 31233.0
+    },
+    "Equation Solving More Than Two Steps": {
+      "median_rt_ms": 49546.0,
+      "iqr_rt_ms": 56078.0
+    },
+    "Equation Solving Two or Fewer Steps": {
+      "median_rt_ms": 26980.0,
+      "iqr_rt_ms": 40311.0
+    },
+    "Equivalent Fractions": {
+      "median_rt_ms": 17921.0,
+      "iqr_rt_ms": 20724.5
+    },
+    "Estimation": {
+      "median_rt_ms": 9681.0,
+      "iqr_rt_ms": 8984.5
+    },
+    "Exponents": {
+      "median_rt_ms": 14094.0,
+      "iqr_rt_ms": 20226.0
+    },
+    "Finding Percents": {
+      "median_rt_ms": 29213.0,
+      "iqr_rt_ms": 38831.0
+    },
+    "Finding Slope From Equation": {
+      "median_rt_ms": 4247.0,
+      "iqr_rt_ms": 1930.25
+    },
+    "Finding Slope From Situation": {
+      "median_rt_ms": 36634.0,
+      "iqr_rt_ms": 63437.0
+    },
+    "Finding Slope from Ordered Pairs": {
+      "median_rt_ms": 18533.0,
+      "iqr_rt_ms": 1625.0
+    },
+    "Greatest Common Factor": {
+      "median_rt_ms": 26547.0,
+      "iqr_rt_ms": 42089.0
+    },
+    "Histogram as Table or Graph": {
+      "median_rt_ms": 38360.0,
+      "iqr_rt_ms": 35529.0
+    },
+    "Interior Angles Figures with More than 3 Sides": {
+      "median_rt_ms": 34666.0,
+      "iqr_rt_ms": 44150.0
+    },
+    "Interior Angles Triangle": {
+      "median_rt_ms": 23686.0,
+      "iqr_rt_ms": 28421.0
+    },
+    "Interpreting Coordinate Graphs": {
+      "median_rt_ms": 24890.0,
+      "iqr_rt_ms": 40810.0
+    },
+    "Least Common Multiple": {
+      "median_rt_ms": 11657.0,
+      "iqr_rt_ms": 24059.25
+    },
+    "Mean": {
+      "median_rt_ms": 45411.0,
+      "iqr_rt_ms": 57960.0
+    },
+    "Median": {
+      "median_rt_ms": 63920.0,
+      "iqr_rt_ms": 127629.5
+    },
+    "Midpoint": {
+      "median_rt_ms": 28080.0,
+      "iqr_rt_ms": 46492.0
+    },
+    "Multiplication Fractions": {
+      "median_rt_ms": 23593.5,
+      "iqr_rt_ms": 32295.5
+    },
+    "Multiplication and Division Integers": {
+      "median_rt_ms": 8906.0,
+      "iqr_rt_ms": 12495.75
+    },
+    "Multiplication and Division Positive Decimals": {
+      "median_rt_ms": 16703.0,
+      "iqr_rt_ms": 19315.75
+    },
+    "Nets of 3D Figures": {
+      "median_rt_ms": 12997.0,
+      "iqr_rt_ms": 9901.5
+    },
+    "Number Line": {
+      "median_rt_ms": 60364.0,
+      "iqr_rt_ms": 102698.0
+    },
+    "Order of Operations +,-,/,* () positive reals": {
+      "median_rt_ms": 22178.0,
+      "iqr_rt_ms": 28899.5
+    },
+    "Order of Operations All": {
+      "median_rt_ms": 51000.0,
+      "iqr_rt_ms": 66724.0
+    },
+    "Ordering Fractions": {
+      "median_rt_ms": 12225.0,
+      "iqr_rt_ms": 15763.0
+    },
+    "Ordering Integers": {
+      "median_rt_ms": 12679.0,
+      "iqr_rt_ms": 22082.0
+    },
+    "Ordering Positive Decimals": {
+      "median_rt_ms": 13516.0,
+      "iqr_rt_ms": 16673.0
+    },
+    "Parts of a Polyomial, Terms, Coefficient, Monomial, Exponent, Variable": {
+      "median_rt_ms": 6928.0,
+      "iqr_rt_ms": 4592.0
+    },
+    "Pattern Finding": {
+      "median_rt_ms": 37654.0,
+      "iqr_rt_ms": 49760.75
+    },
+    "Percent Discount": {
+      "median_rt_ms": 35547.0,
+      "iqr_rt_ms": 70353.0
+    },
+    "Percent Of": {
+      "median_rt_ms": 31303.0,
+      "iqr_rt_ms": 44187.75
+    },
+    "Percents": {
+      "median_rt_ms": 50642.0,
+      "iqr_rt_ms": 82093.0
+    },
+    "Perimeter of a Polygon": {
+      "median_rt_ms": 27890.5,
+      "iqr_rt_ms": 35241.5
+    },
+    "Polynomial Factors": {
+      "median_rt_ms": 12719.0,
+      "iqr_rt_ms": 28643.25
+    },
+    "Prime Number": {
+      "median_rt_ms": 18308.5,
+      "iqr_rt_ms": 26695.5
+    },
+    "Probability of Two Distinct Events": {
+      "median_rt_ms": 26942.0,
+      "iqr_rt_ms": 37834.25
+    },
+    "Probability of a Single Event": {
+      "median_rt_ms": 18991.0,
+      "iqr_rt_ms": 25245.75
+    },
+    "Proportion": {
+      "median_rt_ms": 14951.0,
+      "iqr_rt_ms": 22449.5
+    },
+    "Pythagorean Theorem": {
+      "median_rt_ms": 28021.0,
+      "iqr_rt_ms": 43519.0
+    },
+    "Quadratic Formula to Solve Quadratic Equation": {
+      "median_rt_ms": 25966.0,
+      "iqr_rt_ms": 98596.25
+    },
+    "Range": {
+      "median_rt_ms": 23000.0,
+      "iqr_rt_ms": 34396.0
+    },
+    "Rate": {
+      "median_rt_ms": 67456.0,
+      "iqr_rt_ms": 108452.0
+    },
+    "Reading a Ruler or Scale": {
+      "median_rt_ms": 80012.0,
+      "iqr_rt_ms": 169685.0
+    },
+    "Recognize Linear Pattern": {
+      "median_rt_ms": 6082.5,
+      "iqr_rt_ms": 3079.5
+    },
+    "Recognize Quadratic Pattern": {
+      "median_rt_ms": 7758.0,
+      "iqr_rt_ms": 1000.0
+    },
+    "Reflection": {
+      "median_rt_ms": 35500.0,
+      "iqr_rt_ms": 35999.0
+    },
+    "Rotations": {
+      "median_rt_ms": 39521.0,
+      "iqr_rt_ms": 52169.0
+    },
+    "Rounding": {
+      "median_rt_ms": 9693.5,
+      "iqr_rt_ms": 10523.5
+    },
+    "Scale Factor": {
+      "median_rt_ms": 36625.0,
+      "iqr_rt_ms": 46980.5
+    },
+    "Scatter Plot": {
+      "median_rt_ms": 13031.0,
+      "iqr_rt_ms": 16951.5
+    },
+    "Scientific Notation": {
+      "median_rt_ms": 11349.0,
+      "iqr_rt_ms": 14926.25
+    },
+    "Simplifying Expressions positive exponents": {
+      "median_rt_ms": 24049.5,
+      "iqr_rt_ms": 34937.75
+    },
+    "Solving Systems of Linear Equations": {
+      "median_rt_ms": 36330.5,
+      "iqr_rt_ms": 79186.25
+    },
+    "Solving Systems of Linear Equations by Graphing": {
+      "median_rt_ms": 8391.5,
+      "iqr_rt_ms": 35989.0
+    },
+    "Solving for a variable": {
+      "median_rt_ms": 37831.0,
+      "iqr_rt_ms": 46349.0
+    },
+    "Square Root": {
+      "median_rt_ms": 11864.0,
+      "iqr_rt_ms": 17475.0
+    },
+    "Stem and Leaf Plot": {
+      "median_rt_ms": 27047.0,
+      "iqr_rt_ms": 61737.25
+    },
+    "Subtraction Whole Numbers": {
+      "median_rt_ms": 39913.0,
+      "iqr_rt_ms": 64237.5
+    },
+    "Surface Area Cylinder": {
+      "median_rt_ms": 71175.0,
+      "iqr_rt_ms": 88972.0
+    },
+    "Surface Area Rectangular Prism": {
+      "median_rt_ms": 45240.0,
+      "iqr_rt_ms": 57459.0
+    },
+    "Table": {
+      "median_rt_ms": 37740.5,
+      "iqr_rt_ms": 73503.75
+    },
+    "Translations": {
+      "median_rt_ms": 38696.0,
+      "iqr_rt_ms": 32021.5
+    },
+    "Unit Conversion Within a System": {
+      "median_rt_ms": 42944.0,
+      "iqr_rt_ms": 51517.0
+    },
+    "Unit Rate": {
+      "median_rt_ms": 37594.0,
+      "iqr_rt_ms": 45152.5
+    },
+    "Venn Diagram": {
+      "median_rt_ms": 20438.0,
+      "iqr_rt_ms": 25437.0
+    },
+    "Volume Cylinder": {
+      "median_rt_ms": 35212.0,
+      "iqr_rt_ms": 57155.0
+    },
+    "Volume Rectangular Prism": {
+      "median_rt_ms": 24740.0,
+      "iqr_rt_ms": 36281.5
+    },
+    "Volume Sphere": {
+      "median_rt_ms": 43156.0,
+      "iqr_rt_ms": 55082.25
+    },
+    "Write Linear Equation from Graph": {
+      "median_rt_ms": 42853.0,
+      "iqr_rt_ms": 41248.5
+    },
+    "Write Linear Equation from Ordered Pairs": {
+      "median_rt_ms": 45172.0,
+      "iqr_rt_ms": 57944.0
+    },
+    "Write Linear Equation from Situation": {
+      "median_rt_ms": 19234.5,
+      "iqr_rt_ms": 19842.0
+    }
+  }
+}

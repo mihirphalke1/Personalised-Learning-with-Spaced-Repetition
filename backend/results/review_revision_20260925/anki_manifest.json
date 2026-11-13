@@ -1,0 +1,314 @@
+{
+  "files": [
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-0342feb.tsv",
+      "sha256": "7262908a20e389db8a89bf8b9308f2d9c5c5a2d728cf74db70a7572b45a0963a"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-03659d3.tsv",
+      "sha256": "eb1da1e4904183b7347d999ed482e7a1464ad006adaca271827963edd94e9538"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-05ff595.tsv",
+      "sha256": "34c5fb5f6e344700626d5ac70bca68ba7a3df1c899b6a10745caf0d909b56979"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-06a3422.tsv",
+      "sha256": "8f77c62a4d68e5a0204dbf3ae003fb04032c4717b4158bd44e479af311666d69"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-0886157.tsv",
+      "sha256": "d8c05bf87147162700900bbca7ec0d84e1dbe24d04ecd865cbe4f1f3a2bf90ee"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-0efe6f3.tsv",
+      "sha256": "5786106539947d93f0db4d4a0d0e3963103e5684f97f08fa060ed6e520b3aa4d"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-23e35f5.tsv",
+      "sha256": "877b5c6609c36f476c2b058fb260117f2fe9550a961cade8c3c8837ae38aaf8f"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-27e8453.tsv",
+      "sha256": "2c5c36bc96b3aa0ca6a60ce598195e839bc9bcb9b19ad3b268a6101cc1d10012"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-34ab3e5.tsv",
+      "sha256": "a22c8076ffb767fb40b7b9267127dced8822c2590cbd6992423805ae4a53849a"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-3865c61.tsv",
+      "sha256": "eb8416e24cfc64efd76d120c62be02a8f9fcacf5ada7883c42644f73809d4888"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-38ea109.tsv",
+      "sha256": "b96a2dca02a945dcafa9df7f6961556a7fbb4853ad518121d8911dddc3670433"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-4181a16.tsv",
+      "sha256": "41cfa9f403d9b72c18590f2645f28e25cfa46127ce5dd476665a4ef0601b92f5"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-43f1660.tsv",
+      "sha256": "6a4a81d2611747ae87b80a7a755779d7aaa42856a3528313e9d22dc12f0cd4ca"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-46a95e8.tsv",
+      "sha256": "94f3f4f9a4f1006cb725c81a8766fa24e0f2f85405614fd377895542be809908"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-46b2aa1.tsv",
+      "sha256": "905fda5caeab96cd2bfe3e2880bd9e9c1d9c717a64b172e1e91e4b582a3a32ea"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-48a935a.tsv",
+      "sha256": "68293eac01493bd90348076d94096b09b8008237d845505ef74efab32e08dc27"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-4c547fa.tsv",
+      "sha256": "95f9470db9c01266e7cf32096b325684a837a01f2a52f77909b74c8b890237c9"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-56fefe1.tsv",
+      "sha256": "0a56cd9a462beb00a75d169c2e872472aed4fc73f233ed1aecf051039bd02fc3"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-572f685.tsv",
+      "sha256": "c96beb3b130ae4da92adfc0784a64e6971bc1578de9fde5f806fdef56862f690"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-5c34a90.tsv",
+      "sha256": "febb28ba86e795b48c64b9242d116848af18ce23132e60512ed96cef9995ce61"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-5d273e6.tsv",
+      "sha256": "91c97211b702bd5a6845c76d367861e256ff475fda059a053171bcf7118e1033"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-5d294a0.tsv",
+      "sha256": "9654b3f648465e6abc29eb4effa3c8d10fbeae4ef099eb2c19f075ff8922d5f9"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-5d3f969.tsv",
+      "sha256": "da8b2081629e9c9050c0370f41a0947301da1edf93705c699c01e4b5b7f5dbb0"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-5f77ef0.tsv",
+      "sha256": "8c92b926909b7a93b9a702f6ae7e3ffea700d7e805a52113b0c16003bffb2b53"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-6231ad3.tsv",
+      "sha256": "0d9bbc4596305fa06c341c2012b7c232c0f6333742135297173aeb6dd1ce3ace"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-67a81cc.tsv",
+      "sha256": "58c83a1a9c5475c126094dba118746a6b159e2b4d29ecd13776db4a75af3ae65"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-77e570b.tsv",
+      "sha256": "36d2cd5622c6a9af86b110fb72249624514e0f0fb408c4c80b60dbf8ecdd791d"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-7948290.tsv",
+      "sha256": "5e0d70151d96969c34bb5413a1a627408683de2e18d013706705d222879c5566"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-7acd353.tsv",
+      "sha256": "d6d82ff9f520e04ff1d14a94f30279ba2b4c5b20e6bfb369edb0cc14c5409cd9"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-7c3a69d.tsv",
+      "sha256": "b7ad6a9dccd0530b632af9b44e38bc186a5949d4fe7a7402260974a649971c6e"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-7e2c252.tsv",
+      "sha256": "c392be4542196456eded86241ad881f630db33173478ec52de31d0e24b364568"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-7e4e533.tsv",
+      "sha256": "e21bcb599290b7e12ca3559e206e97aafdcc3c7f63711e321cf88184b75ecd76"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-7e5ff3c.tsv",
+      "sha256": "78ce515065d2127cbdf7d582d5daadf9adf42164445d51df90e0d601f77f72ef"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-8ab976e.tsv",
+      "sha256": "df32079387a0489aa8e9424fafd961b7ecc48a56141bf8783b8cbd5c03b2541a"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-8c0e419.tsv",
+      "sha256": "57f8d0f9270d8c1276b0da626215d170d18038298997c1b6a4e3f251517865d9"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-8eb67bb.tsv",
+      "sha256": "95c0010f5eb0453eb2578fa92c3aca89fce93d0446278192b371c28d25ae8f69"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-929558d.tsv",
+      "sha256": "b6411de97f500110ac45cb9a1b14c2d3cb047df4e3638955aeddd0be10fd2420"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-937810d.tsv",
+      "sha256": "a1f74c0919694153408309929226fafb22b686a1bfac9ecbc5caa26047489fb3"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-95b389b.tsv",
+      "sha256": "2b31868bbe36341c1b26f734f5386a85da3f768ad57952ba1534e02fa98cf7c9"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-99d582e.tsv",
+      "sha256": "0df375ffe978e1e1db3129f5b123b2e7d53fb1ec89657ebe5a2c2c8c3f332a52"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-99f0ffb.tsv",
+      "sha256": "6ee9a6b9bc117d9775e1577b903b86b9faf828e00f65fb65f2b78e8383f7f1ef"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-9b3b6b2.tsv",
+      "sha256": "8f77c62a4d68e5a0204dbf3ae003fb04032c4717b4158bd44e479af311666d69"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-9c911a1.tsv",
+      "sha256": "fb43003e9c71b2ee016f30f6cd9b032117044b42b1e5810916a29ee8f2fbe393"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-9de8624.tsv",
+      "sha256": "216db3b056b62baab8d2e448a00d5a24dc79ed8ccd57814e94c4be165c273c96"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-a1108b7.tsv",
+      "sha256": "db7288d25a340651e65a83525fd282faaf19a5cdba8c9471dfe3fa6eb23ec445"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-a1c71b0.tsv",
+      "sha256": "fc84077e560e92483e713f76012e3ba198a974201572018a046f971dbc19e921"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-a2b2055.tsv",
+      "sha256": "d51e169813bf86257ac6cec745b6d542f0695f72b4a536e0187f117407c32fa2"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-a2effc8.tsv",
+      "sha256": "8acc113b715cccc8dcbbdaa14275f03a4d4c46d61ba2b97d23a868e56131dadd"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-a7932bc.tsv",
+      "sha256": "7825cb590653fe38e5c576eae29f2f65193b544d8cac3396bba2a1998e494acf"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-a97086c.tsv",
+      "sha256": "daafa5ebadba33fc76aaa4845e9a14b2ea7864e47872a861f4aa34c044cf71b4"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-aff4c12.tsv",
+      "sha256": "e9849bdef509f9683bab091f73e6cdba00cf167b59f70c886117852a8319237d"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-b091cf5.tsv",
+      "sha256": "0247382e6246deb8d5cac6fe22f0c50699ddd089e15422fdc6d76abff6df4daf"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-b200d7f.tsv",
+      "sha256": "c603f06dcf128f3a065d045a0d98a6d7fc5d746c1a170ca6b635fe3c405b3500"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-b20f115.tsv",
+      "sha256": "1fc8054ce3fa4e3b3791008cc7ca6fe6d2593a1900e2044d023790f81dd98894"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-c54d060.tsv",
+      "sha256": "c966d3e9143d83400230d01b354bd0b7e3c785b8864c66446b66f2f4fecb2a7b"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-d1260ae.tsv",
+      "sha256": "82360e1242a5d38a3c01782996dcc148b38ab13cfa93a34857027900f8c07d68"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-d50de1c.tsv",
+      "sha256": "7942b2c77b861181271d9d9d8482f2de447928adfa2c82da623fad5a41c8e083"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-daf7929.tsv",
+      "sha256": "f839b510cfd659267f89d6f52bc7e7e88316de91d942982e039525bf8060898b"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-df33889.tsv",
+      "sha256": "12f202ddebfc59195e41aa144e47bb29ecff8ccd7ee7f7da379e9bbe6f0cf8a1"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-dff174d.tsv",
+      "sha256": "35809f751ba60ee99342f71819e3484d8106b0d44c548083dc3c18ba2e9b8248"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-e37d9b3.tsv",
+      "sha256": "13e00ba682d78ce9f86db3e65118c4c36698b33549535192640b0fbc19bb0685"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-e4f2afe.tsv",
+      "sha256": "c19498ac15a88cb4b5cfa4e2522121e86e1016fc72702b0c51acb262bf7b635e"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-ea00ab4.tsv",
+      "sha256": "9861d755f6e8f507d7bf3b33a0efae8be07bd1c8e83ccf1ae8610f207624665b"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-edfa979.tsv",
+      "sha256": "76586f1e01d94d4423191d09a22522cb2b2046d0c1fc88073c57871fd21452a2"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-f0feefe.tsv",
+      "sha256": "92fe91d3f727d75852cae86841e52ffab6ae95f3b5919faa9d1bb64b730be4d1"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-f1f15b9.tsv",
+      "sha256": "ee9d3efdc08f76025d9ffa82d085506742aaaea0a7a409738fcd492e4333ee3e"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-fa8a065.tsv",
+      "sha256": "6e69136dbc9e8a0e8ebd8df0c36ee8637f3d55c0abfd5ae972737465cd471416"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-fab092a.tsv",
+      "sha256": "503258d06fe61801023e2a0281246c55bb4dd9a41f9834b975cb709d5de4a735"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-fba6829.tsv",
+      "sha256": "980138e15f9b851e25be535be72f2a984b3599996df48e4aee5a64f87fd6cb48"
+    },
+    {
+      "path": "data/raw/anki_full/float-delta-t/revlog_history-fef1143.tsv",
+      "sha256": "4ccebd76d98298dce4d6ca892c9edec9a84d4ebfb1f2cc0ee08544a8c9ff0040"
+    }
+  ],
+  "n_reviews": 5603070,
+  "n_collections": 70,
+  "split": "first 80% of each collection chronologically for parameter and diagnostic fitting; final 20% for scoring",
+  "fsrs_epochs": 300,
+  "fsrs_learning_rate": 0.02,
+  "trajectory_limit": 30,
+  "fsrs_ope_updates": "observed Anki grade, after predicting the response",
+  "difficulty_prior_sc": "zero by construction; already included in state features",
+  "hlr_theta": [
+    6.6074429786803295,
+    12.092402219306834,
+    1.8983254638950595
+  ],
+  "pooled": {
+    "slope": -0.044556702840282826,
+    "state_auc": 0.6973923372740399,
+    "n_fit": 3945292,
+    "n_test": 1011003,
+    "rho": 0.0,
+    "n_scorable": 69,
+    "negative_slope_collections": 64,
+    "mean_collection_rho": 0.21159420289855072,
+    "collection_rho_ci": [
+      0.10869565217391303,
+      0.3101449275362319
+    ]
+  },
+  "n_repeat_reviews": 4956295,
+  "elapsed_seconds": 826.0029451847076,
+  "script_sha256": "b67e9cea5a0972aed24977b4cff39f488c286f5756336e23a3c73b366fcca00c"
+}

@@ -1,0 +1,16 @@
+{
+  "protocol": "ACT-R learner RNG set before reset; ability sampled after seeding",
+  "n_episodes": 100,
+  "budgets": [
+    20,
+    40,
+    80
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "sim_common_sha256": "eaaf4e0530e98183c59e36c1aedcd0427f7df264c138eece935ace2c6c276012",
+  "simcore_sha256": "bad27e5ddcdef7446fda60046f5ee862d8a9752d7f85633aad362985e6290813"
+}

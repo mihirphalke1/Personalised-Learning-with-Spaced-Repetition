@@ -1,0 +1,10 @@
+{
+  "method": "AKT",
+  "seed": 44,
+  "epochs": 20,
+  "checkpoint_sha256": "ebb37076cd45f79678365fabb004df6b5bba5c6bf8faec7b44d22b0416400bcd",
+  "prediction_sha256": "15f175be5d0e9d32b54917bac7d0112afe2a1ccf5e3feb09018cb63502221428",
+  "n_train_learners": 3320,
+  "n_heldout_learners": 831,
+  "n_episodes_per_family": 100
+}

@@ -1,0 +1,20 @@
+{
+  "n_reviews": 5603070,
+  "n_collections": 70,
+  "n_repeat_reviews": 4956295,
+  "n_test_repeat_reviews": 1011003,
+  "pooled": {
+    "slope": -0.044556702840282826,
+    "rho": 0.0,
+    "n_fit": 3945292,
+    "n_test": 1011003,
+    "state_auc": 0.6973923372740399,
+    "n_scorable": 69,
+    "negative_slope_collections": 64,
+    "mean_collection_rho": 0.21159420289855072,
+    "collection_rho_ci": [
+      0.10869565217391303,
+      0.3101449275362319
+    ]
+  }
+}

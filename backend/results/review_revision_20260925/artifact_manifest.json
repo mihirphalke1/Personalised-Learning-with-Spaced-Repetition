@@ -1,0 +1,184 @@
+{
+  "files": [
+    {
+      "path": "backend/scripts/review_revision/anki.py",
+      "sha256": "b67e9cea5a0972aed24977b4cff39f488c286f5756336e23a3c73b366fcca00c"
+    },
+    {
+      "path": "backend/scripts/review_revision/review_notes.py",
+      "sha256": "fd4d2843bca79d69307a591089ee737965a5a3fb294181b681bc02a9bd0eab85"
+    },
+    {
+      "path": "backend/scripts/review_revision/comparison.py",
+      "sha256": "904b05561465d79eb46105bd61502d51eddc5fb0bb74410492b8cbb6d55fce96"
+    },
+    {
+      "path": "backend/scripts/review_revision/mechanism.py",
+      "sha256": "fd9d17ae2b37677d1870a61d1b43019b002b3d7663137712b9c5ba60072736fa"
+    },
+    {
+      "path": "backend/scripts/review_revision/figures.py",
+      "sha256": "eea0f5140989b0f827c8d682fa5259583d2dd4b3ec77e5cca7b4f6553eb9e265"
+    },
+    {
+      "path": "backend/scripts/review_revision/document.py",
+      "sha256": "905d8c14ad94788bce114d4db76ef9def6859704bb52424aca0ad90b7a84bd19"
+    },
+    {
+      "path": "backend/scripts/review_revision/panel.py",
+      "sha256": "67c73859b2588d68431e5522fc112b4a011ac0632c25affc2fa9c9f268e73e58"
+    },
+    {
+      "path": "backend/src/baselines/dkt.py",
+      "sha256": "4847b88bca704264d00e0fe4275bc9880e13eb3fbd27cf5f20f36941327e6eed"
+    },
+    {
+      "path": "backend/ablations/test_dkt_alignment.py",
+      "sha256": "864d2dc22cc8c9bf1d4648638759fc06f2a4e2facd40eb1cfcd5a80dd929a560"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/KARL_prediction.csv",
+      "sha256": "9e37032b6ecca0471dbf1b9e4e45d78ba6fc545e0abba7163148fe2b8071598c"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/anki_buckets.csv",
+      "sha256": "0241711fb6c1dc1cb4886193902367e663fcca7adb27f87e5375de821b528827"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/model_comparison.csv",
+      "sha256": "20079422f3c4985f7e8d8b58732b51239b5a8b1d4c01a6b1b5aa9f66aa64e1af"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/sc_validation.csv",
+      "sha256": "accc0182a76e9a9c0d122762b585a98349c18428afd3b8d53dc076082e05329d"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/DKT-Forget_prediction.csv",
+      "sha256": "1be1083eb6fe1715d589d242a67a8af22be54bb0661d580b557aa7d2bbd39985"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/anki_collection_scores.csv",
+      "sha256": "70d51ca4d0c809aee0e8ff26c44351264c2e00c11f33b04da23bf431f22f275b"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/Leitner_prediction.csv",
+      "sha256": "c3443ff0df43ae6f9ce3c06480a79dfccd5c54ae50f61bdab77127e0d3c6f8ec"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/mechanism.csv",
+      "sha256": "9e7f85f87c186025fb582b589124d968fcdaa2868cb614a8b6436a945a47c5e2"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/anki_collection_methods.csv",
+      "sha256": "ddbc9cf7324b8fd70bc18dae89e059fdc3e53f2597f8954d4e69487203776944"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/AKT_prediction.csv",
+      "sha256": "90f055669fe83f32428a1d3a8b80a75e62a3adff2048ded5671f0d39e9612c8d"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/SAKT_prediction.csv",
+      "sha256": "b3205683b9e2a54ac442bff7db9d896d0a6703d5cbd0860f10883d2d51d75cda"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/DKVMN_prediction.csv",
+      "sha256": "17bc8c2eaf0950c95cc8f5de0c48d77fc90b5f2368e9f04f725e8750a480a28f"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/anki_fit_eval.csv",
+      "sha256": "c9c6e2d05c66e466e724c0fbf296508abf35f9168bd977f945906a73f825a567"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/panel_budgets.csv",
+      "sha256": "7742073bd6b994f6c462db0f8986c038d34702ae408b85ef69720dcdb33fecf3"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/DKT_DRL-SRS_prediction.csv",
+      "sha256": "90d592f0087f75dc7d397fa55c1bff4c6e384797df5188f9f1ff0f17d416572b"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/shortcut_ablation.csv",
+      "sha256": "e5fb2846a2424873f30466c66253f003aa8b2bdbf1306da26f312abcf9393e0b"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/anki_heldout_panel.csv",
+      "sha256": "ea23664e756b9b0fdd134f51dbcfa7adad9e2e0fbd388fd7b889e12cf8c2447f"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/FSRS_prediction.csv",
+      "sha256": "d3be37de8b4a122b1c439d3207f65eb1beb7c0f369f1910e2f2f94277a2ca444"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/SM-2_prediction.csv",
+      "sha256": "bf29194ef0d97f261af06b3d0116994da18fff6667dc6a2889040d72e52ae1ca"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/GMT-SRS_prediction.csv",
+      "sha256": "c241bb22f2da0520b78b46a391bf77e22012bace71816652ef402c17b7a51a72"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/selection_trace.csv",
+      "sha256": "3672eae2b2d7ead04d9c0946af7dd47b92d62806dd570913dcac8ffda2e9ee5d"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/HLR_prediction.csv",
+      "sha256": "59c94efaa6ab59c500a362c4e9285afb3894cdea4ed71a9772c0f97e0128f236"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/sc_summary.json",
+      "sha256": "15d37216980488bc4278243279029486d6da06c78bdd976fa14dbd39917939b8"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/panel_summary.json",
+      "sha256": "2785fa43cbc73577b5cdb340cbbeeb42d9ecd2ddc318c5209a7cae22023154f0"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/panel_manifest.json",
+      "sha256": "e48d678b529840418d2f8eb6a99f0bc7e33dde1aee8ced4ec9d68536d4d5fd1a"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/mechanism_manifest.json",
+      "sha256": "6755987ba4dc6dcde361ab0dbc3a7abfb10d339646dd1c46e4e86022ecbe9a2f"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/anki_manifest.json",
+      "sha256": "08214347bc66e89671859710869300762d3189850dd833fec6b85fbf47f17269"
+    },
+    {
+      "path": "backend/results/memory_fit_eval_v6.csv",
+      "sha256": "5cb78559e6a81e2a81afda0d75b41814727c72d68e69376ac1377516144bca69"
+    },
+    {
+      "path": "backend/results/duolingo_fit_eval_v6.csv",
+      "sha256": "1d28255352de08598a0e1f2706786809f0bdb969a0d84ac0f63ad9ccdc2ea2f9"
+    },
+    {
+      "path": "backend/data/processed/assistments_interactions.csv",
+      "sha256": "1f7a36c76221e68016b22bdd77536393a2868c29f983c73fdac887f690532a13"
+    },
+    {
+      "path": "backend/data/processed/duolingo_interactions.csv",
+      "sha256": "071f0a6c32ef75b22792408f6ef1442b6b7bec1446678b07e8b603c6c9c41583"
+    },
+    {
+      "path": "SRS_Paper_Draft_professional_rewrite.docx",
+      "sha256": "d1633f5d7ac5ad92ff5d65ea5f5dfe8c1db614c1f6967f026de53a9ecd4e28d1"
+    },
+    {
+      "path": "SRS_Paper_Review_Resolutions.md",
+      "sha256": "a91a96c096e41271490878749623eaf3b2ec555b832fab630c96b00aed89007b"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/layout_review.json",
+      "sha256": "4b8a52ae42c885e9e4188d600f79a52667a73f66ef294a5eec81a17ff5052fff"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/numerical_checks.json",
+      "sha256": "61ff2776cf60a696668214a9f31d254ecef5ff219cf6211f6d099df6c1069a1a"
+    },
+    {
+      "path": "backend/results/review_revision_20260925/environment.json",
+      "sha256": "701bcb6b241bd395d4f2b90b603bdc6d1b792f2bb3c8d76c7218d80918bf9473"
+    }
+  ]
+}

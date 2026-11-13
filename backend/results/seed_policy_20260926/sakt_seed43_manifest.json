@@ -1,0 +1,10 @@
+{
+  "method": "SAKT",
+  "seed": 43,
+  "epochs": 20,
+  "checkpoint_sha256": "cbcd385635a54bf97e393ce67876226a1dd78832433f8117bebeabcd35340dd3",
+  "prediction_sha256": "92970fd3edc2bb308ec41c861e596139311e068eeb5d532d1b634640ccba1fd7",
+  "n_train_learners": 3320,
+  "n_heldout_learners": 831,
+  "n_episodes_per_family": 100
+}

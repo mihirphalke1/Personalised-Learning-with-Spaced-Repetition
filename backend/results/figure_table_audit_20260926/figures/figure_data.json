@@ -1,0 +1,56 @@
+{
+  "figure4_anki": [
+    {
+      "method": "DifficultyPrior",
+      "auc": 0.6870506600632786,
+      "SC": 0.0
+    },
+    {
+      "method": "FSRS",
+      "auc": 0.6716572283302635,
+      "SC": 0.0130135889231969
+    },
+    {
+      "method": "SM-2",
+      "auc": 0.5744348870038545,
+      "SC": 0.0038654935442589
+    },
+    {
+      "method": "Leitner",
+      "auc": 0.4947707181683463,
+      "SC": 0.0032510576772358
+    },
+    {
+      "method": "HLR",
+      "auc": 0.443958537501345,
+      "SC": 0.0008154874419884
+    }
+  ],
+  "figure4_ablation": [
+    {
+      "dataset": "ASSISTments",
+      "auc_whowhat": 0.7175733637299383,
+      "auc_forget": 0.4629792912861888,
+      "auc_both": 0.7209880184150385,
+      "pred_drop_remove_whowhat": 0.2580087271288496,
+      "pred_drop_remove_forget": 0.0034146546851001
+    },
+    {
+      "dataset": "Duolingo",
+      "auc_whowhat": 0.7289349708132221,
+      "auc_forget": 0.5230341876604343,
+      "auc_both": 0.7287691398793865,
+      "pred_drop_remove_whowhat": 0.2057349522189522,
+      "pred_drop_remove_forget": -0.0001658309338355
+    },
+    {
+      "dataset": "Anki",
+      "auc_whowhat": 0.6341472796789482,
+      "auc_forget": 0.5818243333075177,
+      "auc_both": 0.6210099830861979,
+      "pred_drop_remove_whowhat": 0.0391856497786802,
+      "pred_drop_remove_forget": -0.0131372965927503
+    }
+  ],
+  "schematic_figure1": "Illustrative curves from implemented decay forms; no fitted empirical statistics."
+}

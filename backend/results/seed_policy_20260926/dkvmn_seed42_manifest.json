@@ -1,0 +1,10 @@
+{
+  "method": "DKVMN",
+  "seed": 42,
+  "epochs": 20,
+  "checkpoint_sha256": "28471b30ffb0f5be243a7d25f7a84a482a98398103b55123739c65ab131e9a56",
+  "prediction_sha256": "067a0d4ee132fb8bec04f1a3a201bb2e42a02567ba3f393f456f5afc150264be",
+  "n_train_learners": 3320,
+  "n_heldout_learners": 831,
+  "n_episodes_per_family": 100
+}

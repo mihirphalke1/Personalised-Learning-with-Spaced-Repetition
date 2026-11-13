@@ -1,0 +1,12 @@
+{
+  "episode_files": 90,
+  "episode_shape": [
+    100
+  ],
+  "retention_finite_and_bounded": true,
+  "unique_panel_rows": 90,
+  "anki_counts_reconcile": true,
+  "anki_fit_mask_shared": true,
+  "argmin_trace_decisions": 1600,
+  "dkt_regression_tests": 3
+}

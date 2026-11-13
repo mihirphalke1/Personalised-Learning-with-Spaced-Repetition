@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "ASSISTments",
+    "rows": 251405,
+    "n_users": 4151,
+    "test_rows": 48757,
+    "cold_definition": "no earlier observation of this user-item pair",
+    "training_item_prior": "fixed mean over training rows; never uses held-out outcomes"
+  },
+  {
+    "dataset": "Duolingo",
+    "rows": 2239510,
+    "n_users": 15000,
+    "test_rows": 441620,
+    "cold_definition": "no earlier observation of this user-item pair",
+    "training_item_prior": "fixed mean over training rows; never uses held-out outcomes"
+  },
+  {
+    "dataset": "Anki",
+    "rows": 5603070,
+    "n_users": 70,
+    "test_rows": 1120584,
+    "cold_definition": "no earlier observation of this user-item pair",
+    "training_item_prior": "fixed mean over training rows; never uses held-out outcomes"
+  }
+]

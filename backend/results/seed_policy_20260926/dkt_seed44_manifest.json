@@ -1,0 +1,10 @@
+{
+  "method": "DKT",
+  "seed": 44,
+  "epochs": 20,
+  "checkpoint_sha256": "d0a09ffd7e7514b76ffadcdba9e1c6dbc0b5fc3cb7f9742067cdfdf89f0adfb5",
+  "prediction_sha256": "3e871903203497bc0f7cc0dfa9f926e9ccf692de2936b05aff31ff45b21f65cb",
+  "n_train_learners": 3320,
+  "n_heldout_learners": 831,
+  "n_episodes_per_family": 100
+}

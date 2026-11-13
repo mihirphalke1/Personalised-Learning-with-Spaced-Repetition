@@ -1,0 +1,15 @@
+{
+  "training_seed": 42,
+  "dkt_epochs": 20,
+  "n_train_students": 3320,
+  "n_heldout_students": 831,
+  "elapsed_seconds": 894.7359609603882,
+  "assistments_sha256": "1f7a36c76221e68016b22bdd77536393a2868c29f983c73fdac887f690532a13",
+  "dkt_training_code_sha256": "4847b88bca704264d00e0fe4275bc9880e13eb3fbd27cf5f20f36941327e6eed",
+  "other_checkpoints": {
+    "dkvmn_sim.pt": "827ccf21dea9e60c55dd46607bc7e72a552a7cc752d7ad2543bec56b5c10b8bd",
+    "sakt_sim.pt": "81c46967ffd7ec94cb7143436ad94b19d70abc7bda37959427e18df69e906be9",
+    "akt_sim.pt": "64a28978b870ace45077533f617a8659329da2e55f16c13d056f6421e8b2df70",
+    "dkt_forget_sim.pt": "1eda81ddbdd1c38aa2ab17e72df052db96a5e66811d82f5815bb061281949d72"
+  }
+}

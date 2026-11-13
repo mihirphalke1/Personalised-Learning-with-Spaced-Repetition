@@ -1,0 +1,42 @@
+[
+  {
+    "dataset": "ASSISTments",
+    "model": "v5-default",
+    "lambda": 0,
+    "auc": 0.6200373448243653,
+    "n": 10593
+  },
+  {
+    "dataset": "ASSISTments",
+    "model": "v5-default",
+    "lambda": 0.05,
+    "auc": 0.6269352319831485,
+    "n": 10593
+  },
+  {
+    "dataset": "ASSISTments",
+    "model": "fitted",
+    "lambda": 0,
+    "auc": 0.6105481264870884,
+    "n": 10593
+  },
+  {
+    "dataset": "ASSISTments",
+    "model": "fitted",
+    "lambda": 0.05,
+    "auc": 0.6229834961385797,
+    "n": 10593
+  },
+  {
+    "dataset": "Duolingo",
+    "model": "fitted(rescaled)",
+    "auc": 0.5301971513033049,
+    "n": 73923
+  },
+  {
+    "dataset": "Duolingo",
+    "model": "difficulty-prior",
+    "auc": 0.6110140681976346,
+    "n": 73923
+  }
+]

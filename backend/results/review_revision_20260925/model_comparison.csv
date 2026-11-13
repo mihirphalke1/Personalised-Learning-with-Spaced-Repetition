@@ -1,0 +1,4 @@
+dataset,model,memory_auc,prior_auc,n_test,source_model,source_prior
+ASSISTments,Fitted memory + transfer,0.623,0.6030447953359087,10593.0,memory_fit_eval_v6.csv,assist_prior.json
+Duolingo,Fitted rescaled memory,0.5302,0.611,,duolingo_fit_eval_v6.csv,duolingo_fit_eval_v6.csv
+Anki,Fitted FSRS-style,0.6653369485034559,0.6098602765838913,996263.0,anki_fit_eval.csv,anki_fit_eval.csv
