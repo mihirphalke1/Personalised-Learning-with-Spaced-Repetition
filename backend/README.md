@@ -1,96 +1,79 @@
-# Personalised Learning with Spaced Repetition — Backend
+# Prediction Is Not Scheduling — Research Pipeline (Backend)
 
-Research pipeline for **GMT-SRS** (Graph-Memory Transfer Scheduler), a
-graph-aware spaced repetition system built on the ASSISTments 2009–2010 dataset.
-
----
-
-## Research Idea
-
-Classical SRS schedulers (SM-2, HLR) select the concept with the lowest current
-retrievability — a greedy argmin-R strategy.  This ignores a well-documented
-cognitive phenomenon: reviewing concept A strengthens related concepts B, C, D
-through associative memory transfer.
-
-GMT-SRS replaces argmin-R with a graph-aware utility function:
-
-```
-U(i) = direct_gain(i) + transfer_gain(i)
-
-direct_gain(i)   = (1 − R_i) · p_correct(i)
-transfer_gain(i) = λ · Σ_{j≠i, j∈seen} max(0, cos(emb_i, emb_j)) · (1 − R_j) · p_correct(i)
-```
-
-where embeddings come from a Graph Attention Network (GAT) trained on the
-ASSISTments concept co-occurrence graph, and λ=0.3 controls transfer strength.
-A spacing penalty (linear ramp 0.3→1.0 over 3 days) prevents greedy
-hub-concentration on high-centrality nodes.
+Code and saved results for the paper *Prediction Is Not Scheduling: Evaluating
+Knowledge Tracing Models for Spaced Repetition*. See the top-level README for the
+repository layout.
 
 ---
 
-## Architecture
+## The claim
 
-```
-ASSISTments data
-     │
-     ▼
-Concept graph (101 nodes, edge = co-occurrence)
-     │
-     ▼
-GAT Encoder  ──→  Node embeddings (101 × 64)
-     │                    │
-     │                    ▼
-     │         MemoryModel  ◄── cross-concept transfer
-     │         (stability S, difficulty D per student×concept)
-     │                    │
-     ▼                    ▼
-Harness eval          GMTScheduler.select()
-(R-prediction)        (graph-aware utility + spacing)
-     │                    │
-     ▼                    ▼
-AUC-ROC, MAE     SimulatedLearner episodes
-Forgetting Rate  → Avg Final Retention
-                 → Avg Episode Reward
-```
+Knowledge tracing (KT) is measured almost entirely by next-answer prediction
+accuracy (AUC), and that accuracy is increasingly proposed as the engine for
+review scheduling. We show the two objectives come apart. Across a pre-registered
+panel of ten recall-estimating methods, prediction accuracy **anti-correlates**
+with scheduling quality (Spearman ρ between −0.81 and −0.93; −0.73 under a
+conservative fair-policy control), and the direction of the effect replicates on
+298k real Anki reviews with no simulator at all: a strong but time-blind recall
+predictor (held-out AUC 0.645) has effectively zero de-confounded scheduling
+value.
+
+This is an analysis, not a new scheduler. An earlier graph-memory scheduler
+(GMT-SRS) and a learned transfer operator of our own are included, and both **fail
+their tests** once the simulator's own assumptions are removed. That negative
+ledger is the point: you cannot close the gap by "just training a better model."
 
 ---
 
-## Development Trajectory
+## Why the two objectives decouple
 
-| Version | System | GMT-SRS Retention | Key Finding |
-|---------|--------|-------------------|-------------|
-| v1 | RL-PPO | 0.029 | RL agent failed to learn; reward too sparse |
-| v2 | GMT-SRS (graph utility) | 0.418 | Scheduler–learner model mismatch; ablation inverted |
-| v3 | + symmetric learner transfer | 0.799 | Mismatch fixed; hub-concentration bias identified |
-| **v4** | **+ spacing penalty** | **0.855** | **Hub-concentration fixed; all ablation variants correctly ordered** |
+We model recall as
+
+```
+logit p(t) = m − c · g(t)
+```
+
+where `m` is the **level** (learner ability minus item difficulty — the *who* and
+*what*), `c` is the per-item forgetting **slope** (the *when*), and `g` is a
+monotone forgetting kernel. Prediction accuracy is dominated by `m`, which is
+large and easy to estimate observationally. Scheduling needs `c`, whose signal is
+small in observational logs and, under a competent scheduler, is partly
+**non-identifiable** because reviews cluster near the retrievability threshold.
+Optimising for AUC therefore invests in the wrong quantity.
 
 ---
 
-## Final Results
+## Evidence spine
 
-**Scheduling quality** (simulation, 100 episodes × 40 steps):
+| Component | What it shows | Script(s) |
+|-----------|---------------|-----------|
+| Synthetic frontier | With the true slope known, the AUC-optimal fit recovers only a fraction of it; scheduling loss and prediction loss trade off (ρ = −1.0). | `run_theory_frontier.py` |
+| Method panel × simulators | Prediction/scheduling anti-correlation across ten methods under three independent simulators. | `run_phase1_gate.py`, `run_phase2b_independent_sim.py`, `run_phase2c_actr_sim.py` |
+| Cross-dataset decomposition | Recall variance is dominated by *who*/*what*, not *when*, across four datasets. | `run_mechanism_crossdataset.py` |
+| Real-data direction check | On 298k Anki reviews, a strong recall predictor has ~zero de-confounded scheduling value. | `run_anki_ope.py` |
+| Shortcut ablation | Double dissociation: removing *who*/*what* craters prediction but not scheduling competence. | `run_shortcut_ablation.py` |
 
-| Method | Avg Final Retention | Rank |
-|--------|---------------------|------|
-| **GMT-SRS (proposed)** | **0.855** | **1** |
-| SM-2 | 0.826 | 2 |
-| KARL | 0.731 | 3 |
-| HLR | 0.618 | 4 |
-| DKT/DRL-SRS | 0.455 | 5 |
-| DKVMN | 0.292 | 6 |
+The three simulator families are structurally independent so the result cannot be
+an artifact of any one model's assumptions:
+`reinforcement_learning/simulated_learner.py` (continuous stability/difficulty),
+`bkt_learner.py` (Bayesian Knowledge Tracing), and `actr_learner.py` (ACT-R
+base-level activation).
 
-**R-prediction accuracy** (harness, 51,787 test interactions):
+---
 
-| Method | AUC-ROC | Forgetting Rate | Avg R at Review |
-|--------|---------|-----------------|-----------------|
-| DKVMN | **0.756** | 0.223 | 0.661 |
-| DKT/DRL-SRS | 0.681 | 0.389 | 0.603 |
-| HLR | 0.677 | 0.219 | 0.772 |
-| **GMT-SRS** | 0.651 | **0.130** | **0.860** |
-| SM-2 | 0.614 | 0.164 | 0.835 |
-| KARL | 0.577 | 0.161 | 0.838 |
+## Method panel
 
-Full tables and figures: `results/final/`
+Ten recall-estimating methods in `src/baselines/`:
+
+| Family | Methods |
+|--------|---------|
+| Classical SRS | `sm2`, `leitner`, `hlr`, `fsrs` |
+| Deep KT | `dkt`, `dkt_forget`, `dkvmn`, `sakt`, `akt` |
+| Retrieval / graph | `karl`, `gmt_srs` (our earlier scheduler, in the negative ledger) |
+
+Threshold scheduling for prediction-based methods is in `spacing_policy.py`.
+
+---
 
 ---
 
@@ -142,34 +125,14 @@ backend/
 
 ---
 
-## Baseline Descriptions
-
-| Method | Type | Selection Rule |
-|--------|------|----------------|
-| **GMT-SRS** | Proposed | argmax U(i) = direct_gain + transfer_gain, with spacing penalty |
-| SM-2 | Classical SRS | Exponentially growing intervals after correct review |
-| HLR | Classical SRS | Half-life regression on (correct, time_delta) features |
-| KARL | Deep/Retrieval | Sentence-transformer concept embeddings + argmin distance to forgotten concepts |
-| DKT/DRL-SRS | Deep | LSTM knowledge tracer; argmin P(correct) |
-| DKVMN | Deep | Dynamic key-value memory network; argmin P(correct) |
-
 ---
 
-## Open Problems
+## Contributions
 
-1. **Episode reward vs retention trade-off**: KARL achieves the highest episode
-   reward (16.05) by selecting easier items that generate frequent correct
-   answers, but sacrifices long-term retention (0.731).  A Pareto-optimal
-   objective that jointly maximises both is an open design question.
-
-2. **Transfer asymmetry**: The current model applies the same λ=0.3 to all
-   concept pairs weighted by cosine similarity.  Asymmetric transfer (A→B
-   stronger than B→A based on prerequisite structure) would better reflect
-   actual learning dependencies.
-
-3. **Personalised λ**: Transfer strength varies by student.  A student-specific
-   λ learned from interaction history could further improve personalisation.
-
-4. **Beyond greedy selection**: The spacing penalty is a local heuristic.
-   A planning-based approach (MCTS or DP over the concept graph) would optimise
-   the full K-step lookahead but at higher computational cost.
+1. **A theory** for why prediction and scheduling decouple (level vs. slope, and
+   the non-identifiability of the slope under competent scheduling).
+2. **Scheduling Competence (SC)**, a de-confounded (Frisch–Waugh–Lovell) metric
+   that isolates the scheduling-relevant *when* signal from *who*/*what*, with its
+   own stated limitation (low power on already competently-scheduled logs).
+3. **A Scheduler-Centric Evaluation Protocol (SCEP)** for reporting scheduling
+   quality separately from prediction AUC (secondary).
